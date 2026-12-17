@@ -1,6 +1,6 @@
 """Free AI providers with automatic fallback.
 
-Order: Gemini -> Groq -> OpenRouter (free models). Any provider without an API
+Order: Groq -> Gemini -> OpenRouter (free models). Any provider without an API
 key is skipped. Model names change often on free tiers, so if a model is not set
 (or stops working) the code asks the provider which models exist right now and
 picks a suitable one by itself.
@@ -143,9 +143,9 @@ def _openrouter(prompt, key):
     raise LLMError(last or "no free OpenRouter model available")
 
 
-PROVIDERS = [
-    ("GEMINI_API_KEY", _gemini),
+PROVIDERS = [  # Groq first: fastest and most reliable on the free tier
     ("GROQ_API_KEY", _groq),
+    ("GEMINI_API_KEY", _gemini),
     ("OPENROUTER_API_KEY", _openrouter),
 ]
 
