@@ -1,0 +1,92 @@
+name: Daily LinkedIn post
+
+on:
+  schedule:
+    # 03:20 UTC = 9:20 AM Bangladesh time, every day. Change to taste: https://crontab.guru
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only generate and show the post, don't publish"
+        type: boolean
+        default: true
+      force:
+        description: "Post even if one was already posted today"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: linkedin-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q requests pyyaml pillow
+
+      - name: Random delay (posting at the exact same minute every day looks robotic)
+        if: github.event_name == 'schedule'
+        run: sleep $(( RANDOM % 1200 ))
+
+      - name: Generate and publish
+        id: run
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          LINKEDIN_TOKEN_EXPIRES: ${{ secrets.LINKEDIN_TOKEN_EXPIRES }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+        run: python src/main.py
+
+      - name: Keep the draft (text + card image) for download
+        if: always() && hashFiles('data/last_draft.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: draft
+          path: |
+            data/last_draft.txt
+            data/last_draft_card.png
+          if-no-files-found: ignore
+
+      - name: Save history (also keeps the repo active so GitHub never pauses the schedule)
+        if: always()
+        run: |
+          git config user.name  "linkedin-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          git add data queue
+          git diff --cached --quiet || git commit -m "post: $(date -u +%F)"
+          git push || true
+
+      - name: Open a GitHub issue if something needs you
+        if: always() && hashFiles('alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$(head -n1 alert.md)
+          if ! gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number' | grep -q .; then
+            gh issue create --title "$title" --body-file alert.md
+          fi
+
+      - name: Mark run as failed if posting failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1
