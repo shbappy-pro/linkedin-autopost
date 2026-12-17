@@ -1,0 +1,93 @@
+# ============================================================
+#  LinkedIn Auto-Post — আপনার সেটিংস (শুধু এই ফাইলটা এডিট করলেই হবে)
+# ============================================================
+
+# আপনি কে — AI এই পরিচয় থেকে আপনার গলায় লিখবে
+author:
+  name: "Sahkil Hossen (SH Bappy)"
+  role: "Motion & Graphics Designer, Creative Lead, Brand & UI/UX Designer"
+  experience: "7+ years, 500+ projects, 100+ clients in Bangladesh and worldwide"
+  background: >
+    Leads motion and creative work for an e-commerce brand (Lubdok) and a media
+    agency (The ETC). Earlier: hospital marketing, Shopify agencies, Envato
+    marketplace design, Level 1 Seller on Fiverr. CSE background.
+  audience: "Designers, founders, marketers and e-commerce / media brand owners"
+
+# পোস্টের ভাষা ও স্টাইল
+language: "English"          # চাইলে "Bangla" লিখুন
+tone: "Practical, confident, friendly. Short lines. No hype, no clichés."
+length_chars: [700, 1500]    # পোস্টের দৈর্ঘ্য (ক্যারেক্টার)
+hashtags: [3, 5]             # কয়টা হ্যাশট্যাগ
+end_with_question: true      # শেষে একটা প্রশ্ন দিয়ে কমেন্ট টানবে
+
+# কনটেন্ট পিলার — প্রতিদিন রোটেশনে একটা করে বেছে নেবে, তার ভেতর নতুন আইডিয়া নিজে বানাবে
+pillars:
+  - "Motion design principles that make brands look premium"
+  - "UI/UX fundamentals and common mistakes"
+  - "Brand identity and typography decisions"
+  - "Social media creatives that convert for e-commerce brands"
+  - "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI) — honest takes"
+  - "Freelancing, clients, pricing and working with international clients"
+  - "Lessons from real projects (Shopify stores, hospital marketing, agency work)"
+  - "Career growth for designers in Bangladesh and South Asia"
+
+# পোস্টের ফরম্যাট — প্রতিদিন আলাদা ফরম্যাট ঘুরিয়ে দেবে যাতে একঘেয়ে না লাগে
+formats:
+  - "Numbered list of 3-5 practical tips"
+  - "Short story from a project, then the lesson"
+  - "Myth vs reality"
+  - "Before / after breakdown of a design decision"
+  - "Contrarian opinion with reasoning"
+  - "Step-by-step mini process"
+  - "Checklist the reader can save"
+
+# যেসব বিষয় কখনো লিখবে না
+avoid:
+  - "Politics, religion"
+  - "Naming or criticising real clients or companies"
+  - "Made-up statistics or fake numbers"
+  - "Engagement bait like 'Agree?' alone or 'Comment YES'"
+
+# ---------------- SEO ক্যাপশন ----------------
+# LinkedIn সার্চ পোস্টের লেখা পড়ে। প্রতিদিন এখান থেকে ১-২টা কি-ওয়ার্ড বেছে নিয়ে
+# হুকের প্রথম ১৫০ ক্যারেক্টারের মধ্যে স্বাভাবিকভাবে বসাবে ("...see more"-এর আগে)।
+seo:
+  keywords:
+    - "motion design"
+    - "brand identity"
+    - "UI/UX design"
+    - "logo design"
+    - "social media design"
+    - "e-commerce design"
+    - "Shopify store design"
+    - "typography"
+    - "graphic designer Bangladesh"
+    - "freelance designer"
+    - "AI design tools"
+    - "Figma"
+    - "After Effects"
+
+# ---------------- ছবি-কার্ড ----------------
+image_card:
+  enabled: true
+  # ব্র্যান্ড কালার (hex)। background = bappy-alpha.vercel.app-এর থিম কালার।
+  # accent = আপনার ব্র্যান্ড কালার।
+  background: "#101010"
+  panel: "#1C1C1C"
+  text: "#F2F2EE"
+  muted: "#9A9A9A"
+  accent: "#C8FF00"
+  # নিচের কোণে কী বসবে: avatar (আপনার গোল ছবি) > logo > নামের আদ্যক্ষর
+  avatar: "assets/avatar.png"
+  logo: "assets/logo.png"
+  initials: "SH"
+  footer_name: "Sahkil Hossen"
+  footer_role: "Motion & Graphics Designer · UI/UX"
+  footer_cta: "Save for later ↗"
+  # ফন্ট (assets/fonts-এ রাখা, চাইলে নিজের .ttf/.otf দিয়ে বদলান)
+  font_heading: "assets/fonts/Poppins-Bold.ttf"
+  font_body: "assets/fonts/Inter-Regular.otf"
+  font_body_bold: "assets/fonts/Inter-SemiBold.otf"
+
+# প্রতিবার পোস্টের আগে নিজের সব পুরনো পোস্টের সাথে মিলিয়ে দেখবে — এর চেয়ে বেশি মিল হলে নতুন আইডিয়া বানাবে
+max_similarity: 0.6

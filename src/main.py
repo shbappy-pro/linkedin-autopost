@@ -1,0 +1,153 @@
+"""Daily runner: pick/generate today's post, publish it, keep history."""
+import datetime as dt
+import json
+import os
+import pathlib
+import sys
+
+import yaml
+
+from card import Card
+from generate import generate
+from linkedin import TokenExpired, person_urn, publish
+from llm import LLMError
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+QUEUE = ROOT / "queue"
+HISTORY = DATA / "history.json"
+EVERGREEN = DATA / "evergreen.yaml"
+ALERT = ROOT / "alert.md"  # the workflow turns this into a GitHub issue
+
+
+def load_history():
+    return json.loads(HISTORY.read_text("utf-8")) if HISTORY.exists() else []
+
+
+def alert(title, body):
+    ALERT.write_text(f"{title}\n\n{body}\n", "utf-8")
+    print(f"::warning::{title}")
+
+
+def check_token_expiry():
+    exp = os.getenv("LINKEDIN_TOKEN_EXPIRES", "").strip()
+    if not exp:
+        return
+    try:
+        days = (dt.date.fromisoformat(exp) - dt.date.today()).days
+    except ValueError:
+        return
+    if days <= 7:
+        alert(
+            f"LinkedIn token expires in {max(days, 0)} days — renew it",
+            "Run `python scripts/get_linkedin_token.py` on your computer (takes 1 minute). "
+            "It updates the GitHub secrets automatically if the GitHub CLI is installed.",
+        )
+
+
+def from_queue():
+    """Your own hand-written posts in queue/*.txt are published first, oldest name first."""
+    files = sorted(p for p in QUEUE.glob("*.txt") if p.read_text("utf-8").strip())
+    if not files:
+        return None
+    f = files[0]
+    text = f.read_text("utf-8").strip()
+    first = text.splitlines()[0][:80]
+    item = {"topic": first, "post": text, "pillar": "queue", "format": "manual",
+            "provider": "queue", "_file": f, "alt_text": first}
+    # an image with the same name (01-post.txt + 01-post.png) is posted with it
+    for ext in (".png", ".jpg", ".jpeg"):
+        img = f.with_suffix(ext)
+        if img.exists():
+            item["image"] = img
+            break
+    return item
+
+
+def from_evergreen(history):
+    """Backup posts used only if every AI provider is down."""
+    if not EVERGREEN.exists():
+        return None
+    used = {h["topic"] for h in history}
+    for item in yaml.safe_load(EVERGREEN.read_text("utf-8")) or []:
+        if item["topic"] not in used:
+            return {"topic": item["topic"], "post": item["post"].strip(), "pillar": "evergreen",
+                    "format": "evergreen", "provider": "evergreen"}
+    return None
+
+
+def main():
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
+    history = load_history()
+    dry = os.getenv("DRY_RUN", "").lower() in ("1", "true", "yes")
+    today = dt.date.today().isoformat()
+
+    if not dry and any(h["date"] == today for h in history) and not os.getenv("FORCE"):
+        print("Already posted today — skipping.")
+        return 0
+
+    check_token_expiry()
+
+    item = from_queue()
+    if not item:
+        try:
+            item = generate(cfg, history)
+        except LLMError as e:
+            print(f"AI unavailable: {e}")
+            item = from_evergreen(history)
+            if not item:
+                alert("Daily LinkedIn post skipped — no AI provider worked",
+                      f"Every free AI provider failed today.\n\n```\n{e}\n```\n"
+                      "Check the API keys in repo Settings → Secrets, or add another provider key.")
+                return 1
+
+    if item.get("card") and cfg.get("image_card", {}).get("enabled", True):
+        try:
+            name = "last_draft_card.png" if dry else f"cards/{today}.png"
+            item["image"] = Card(cfg).render(item["card"], DATA / name)
+        except Exception as e:  # never lose the day's post because of the image
+            print(f"::warning::Card image failed, posting text only. ({e})")
+
+    print(f"\n[{item['provider']}] pillar: {item['pillar']} | keyword: {item.get('keyword', '-')}")
+    print(f"TOPIC: {item['topic']}\nIMAGE: {item.get('image', 'none')}\nALT: {item.get('alt_text', '')}\n" + "-" * 60)
+    print(item["post"])
+    print("-" * 60, f"\n{len(item['post'])} characters")
+
+    if dry:
+        (DATA / "last_draft.txt").write_text(item["post"], "utf-8")
+        print("\nDRY_RUN — nothing was posted. The card image is saved as data/last_draft_card.png "
+              "(download it from this run's 'draft' artifact).")
+        return 0
+
+    token = os.environ["LINKEDIN_ACCESS_TOKEN"].strip()
+    try:
+        author = os.getenv("LINKEDIN_PERSON_URN", "").strip() or person_urn(token)
+        post_id, had_image = publish(token, author, item["post"], os.getenv("LINKEDIN_VERSION") or None,
+                                     image_path=item.get("image"), alt_text=item.get("alt_text", ""))
+    except TokenExpired:
+        alert("LinkedIn token expired — posting stopped",
+              "Run `python scripts/get_linkedin_token.py` on your computer to reconnect (1 minute).")
+        return 1
+
+    print(f"Published: {post_id}")
+    if "_file" in item:
+        done = DATA / "posted_queue"
+        done.mkdir(exist_ok=True)
+        item["_file"].rename(done / item["_file"].name)
+        if item.get("image") and pathlib.Path(item["image"]).parent == QUEUE:
+            pathlib.Path(item["image"]).rename(done / pathlib.Path(item["image"]).name)
+
+    history.append({
+        "date": today, "topic": item["topic"], "pillar": item["pillar"], "format": item["format"],
+        "provider": item["provider"], "hook": item["post"][:300], "id": post_id,
+        "keyword": item.get("keyword", ""), "image": had_image,
+    })
+    HISTORY.write_text(json.dumps(history, indent=2, ensure_ascii=False), "utf-8")
+    posts = DATA / "posts"
+    posts.mkdir(exist_ok=True)
+    (posts / f"{today}.md").write_text(f"# {item['topic']}\n\n{item['post']}\n", "utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

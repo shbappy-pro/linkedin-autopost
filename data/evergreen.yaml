@@ -1,0 +1,216 @@
+# Backup posts. Used ONLY on a day when every free AI provider fails,
+# so your page never goes silent. Each one is used once. Add your own anytime.
+
+- topic: "Easing makes motion feel premium"
+  post: |
+    The fastest way to make brand motion look cheap: linear movement.
+
+    Nothing in the real world moves at a constant speed.
+    A door, a car, a hand. Everything speeds up and slows down.
+
+    When a logo slides in at one flat speed, the eye reads it as "template".
+
+    What I do on every project:
+    1. Ease-out for things entering the screen. Fast start, soft landing.
+    2. Ease-in for things leaving. They gather speed and go.
+    3. Ease-in-out only for objects that move from one spot to another.
+    4. Keep most UI and social motion between 200 and 500 ms.
+
+    Same layout. Same colours. Just better curves.
+    It's often the difference between "nice" and "premium".
+
+    Which easing do you reach for first?
+
+    #MotionDesign #AfterEffects #Branding #DesignTips
+
+- topic: "Two typefaces are enough"
+  post: |
+    Most brand identities I'm asked to fix have one problem in common: too many fonts.
+
+    Four typefaces don't make a brand richer. They make it harder to recognise.
+
+    My rule for almost every project:
+    - One typeface for headlines, with real character.
+    - One for body text that's easy to read at small sizes.
+    - Use weight and size for hierarchy, not a third font.
+
+    Constraints make a brand feel confident.
+    And they make every future designer's job easier.
+
+    How many fonts does your brand use right now?
+
+    #Typography #BrandIdentity #GraphicDesign #DesignTips
+
+- topic: "Start UI with the user's problem, not colours"
+  post: |
+    A beautiful screen can't rescue a broken flow.
+
+    Early in my career I'd open Figma and start with colours and cards.
+    The result looked great in a Dribbble shot and confused real users.
+
+    Now I start somewhere much less exciting:
+    1. What is the user trying to get done on this screen?
+    2. What's the one action that matters most?
+    3. What can I remove?
+
+    Only then do I touch the visual layer.
+
+    The shots got less flashy. The products got a lot better.
+
+    What's the first question you ask before designing a screen?
+
+    #UIUX #ProductDesign #UXDesign #Figma
+
+- topic: "Design social creatives for the thumb, not the monitor"
+  post: |
+    Your e-commerce ad is designed on a 27-inch screen.
+    It's seen on a 6-inch phone, for about one second.
+
+    Every week I see creatives that look great in Figma and disappear in the feed.
+
+    Before I export any social creative I check:
+    - Can you read the main line at 25% size?
+    - Is the product visible in the first frame of the reel?
+    - Is there one message, not three?
+    - Does it still work with the sound off?
+
+    Design for the thumb that's scrolling past, not the client reviewing on a laptop.
+
+    What's your go-to check before publishing a creative?
+
+    #SocialMediaDesign #Ecommerce #AdCreative #GraphicDesign
+
+- topic: "Use real content early in design"
+  post: |
+    Lorem ipsum has hidden more design problems than any bug.
+
+    Placeholder text always fits. Real content never does.
+
+    Product names are long. Prices have discounts. Bangla text needs more line height.
+    Reviews are sometimes one word and sometimes a paragraph.
+
+    So I ask clients for real content before the second round of design.
+    When that's not possible, I write realistic examples myself, including the ugly cases.
+
+    Designs built on real content survive launch day.
+
+    What's the strangest real-content surprise you've had after launch?
+
+    #UXDesign #UIDesign #ContentDesign #WebDesign
+
+- topic: "Price the outcome, not the hours"
+  post: |
+    The question that changed how I price design work:
+    "What will this design do for your business?"
+
+    When I priced by hours, clients compared me to the cheapest designer they could find.
+
+    When I started asking about outcomes, the conversation changed.
+    A new Shopify store layout isn't "20 hours of work".
+    It's a store that should sell more with the same traffic.
+
+    I still estimate hours for myself.
+    But I talk to clients about results, scope and timeline.
+
+    Freelancers, what helped you raise your rates?
+
+    #Freelancing #DesignBusiness #Fiverr #GraphicDesign
+
+- topic: "AI tools speed up exploration, not decisions"
+  post: |
+    I use Midjourney, Firefly and Figma AI almost every week.
+    Here's where they actually help me and where they don't.
+
+    Where they help:
+    - Exploring 20 moodboard directions in 10 minutes
+    - Quick background and texture variations
+    - Breaking a blank-page block
+
+    Where they don't:
+    - Brand consistency across 50 creatives
+    - Typography decisions
+    - Understanding what the client really needs
+
+    AI makes the first 30% of the work faster.
+    The last 70% still needs a designer's judgement.
+
+    How are you using AI in your design process?
+
+    #AIDesign #Midjourney #DesignWorkflow #GraphicDesign
+
+- topic: "Spacing scale makes design look professional"
+  post: |
+    If your designs look "almost right" but not professional, check your spacing first.
+
+    Random gaps like 13px here and 22px there are invisible one by one.
+    Together they make a layout feel messy.
+
+    Pick a scale and never leave it.
+    I use multiples of 8: 8, 16, 24, 32, 48, 64.
+
+    Then:
+    - Related items get small gaps.
+    - Separate groups get big gaps.
+    - Same relationship, same space, every time.
+
+    It's the cheapest upgrade in all of UI design.
+
+    Which spacing system do you use?
+
+    #UIDesign #DesignSystem #Figma #UXDesign
+
+- topic: "Handling client feedback without losing the design"
+  post: |
+    "Can you make the logo bigger?"
+
+    Every designer has heard it. Early on, I either said yes to everything or argued.
+    Both ended badly.
+
+    What works for me now:
+    1. Ask what problem the change should solve.
+    2. Agree on that problem out loud.
+    3. Show one option that solves it my way, and one that does exactly what they asked.
+
+    Most of the time the client picks the first.
+    When they don't, I've learned something about their business.
+
+    How do you handle feedback you disagree with?
+
+    #ClientManagement #Freelancing #DesignProcess #Branding
+
+- topic: "Healthcare design needs calm and clarity"
+  post: |
+    Designing for a hospital taught me more about clarity than any agency project.
+
+    People reading health posts are often worried, tired or in a hurry.
+    Clever wordplay and busy layouts don't help them.
+
+    What worked:
+    - One clear message per post
+    - Calm colours, high contrast for older readers
+    - Simple icons instead of decorative illustration
+    - The phone number and location always easy to find
+
+    Good design in healthcare is invisible. People just understand.
+
+    Have you designed for a sector that changed how you work?
+
+    #HealthcareMarketing #GraphicDesign #SocialMediaDesign #Branding
+
+- topic: "Build a portfolio around problems solved"
+  post: |
+    Designers in Bangladesh: your portfolio is competing with the whole world.
+    Pretty images alone won't win.
+
+    What clients abroad want to see:
+    - The problem the client had
+    - What you decided, and why
+    - What changed after launch
+
+    Three case studies written like that beat thirty mockups with no story.
+
+    It took me years to learn this. It doubled the quality of enquiries I get.
+
+    What do you include in your case studies?
+
+    #DesignCareer #Portfolio #UIUX #Bangladesh
