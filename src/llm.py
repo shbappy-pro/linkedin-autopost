@@ -53,15 +53,20 @@ def _gemini(prompt, key):
     candidates = ([preferred] if preferred else []) + _gemini_models(key)[:4]
     last = None
     for model in dict.fromkeys(candidates):
-        r = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            params={"key": key},
-            json={
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.95, "responseMimeType": "application/json"},
-            },
-            timeout=TIMEOUT,
-        )
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                params={"key": key},
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.95, "responseMimeType": "application/json"},
+                },
+                timeout=60,
+            )
+        except requests.RequestException as e:  # slow/overloaded model -> try the next one
+            last = f"{model}: {e.__class__.__name__}"
+            print(f"::warning::gemini model {model} timed out, trying next model")
+            continue
         if r.ok:
             try:
                 return r.json()["candidates"][0]["content"]["parts"][0]["text"], f"gemini/{model}"
