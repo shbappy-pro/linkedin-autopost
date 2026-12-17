@@ -32,9 +32,10 @@ Rules:
 - {min_len}-{max_len} characters. Plain text only: no markdown, no ** or __, no headings.
 - First line is a scroll-stopping hook under 120 characters. Then a blank line.
 - SEO: from this keyword list pick the ONE that best fits your idea: {keywords}.
-  Use it naturally inside the first 150 characters (before LinkedIn's "...see more"),
-  and once more later only if it reads naturally. Plain words people actually
-  search for. Never stuff keywords.
+  Work it into the first 150 characters (before LinkedIn's "...see more") in a
+  grammatical, natural way — adapt the wording as needed, e.g. "graphic designer
+  Bangladesh" -> "graphic designers in Bangladesh". Use it ONCE. It must read like a
+  human wrote it, never like an inserted keyword.
 - Short lines and short paragraphs. Emojis: at most 2, or none.
 - Give real, usable insight from a working designer. Never invent statistics,
   client names or quotes.
@@ -191,7 +192,9 @@ def generate(cfg, history, attempts=4):
                 continue
             post = ensure_hashtags(post, str(data.get("keyword", "")), topic, min_tags)
         kw = str(data.get("keyword", "")).strip().lower()
-        if kw and kw not in post[:200].lower() and i < attempts - 1:
+        head = post[:250].lower()
+        words = [w[:5] for w in re.findall(r"[a-z0-9/]+", kw) if len(w) > 2]
+        if words and not all(w in head for w in words) and i < attempts - 1:
             problems.append(f'the keyword "{kw}" was not in the first 150 characters.')
             continue
         clash = too_similar(topic, post, history, limit)
