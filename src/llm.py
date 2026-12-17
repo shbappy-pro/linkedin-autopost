@@ -156,6 +156,9 @@ def complete(prompt):
             try:
                 return fn(prompt, key)
             except (LLMError, requests.RequestException) as e:
-                errors.append(f"{env[:-8].lower()}: {e}")
-                time.sleep(5 * (attempt + 1))
+                name = env[:-8].lower()
+                errors.append(f"{name}: {e}")
+                print(f"::warning::{name} failed (try {attempt + 1}/2): {str(e)[:300]}")
+                if attempt == 0:
+                    time.sleep(5)
     raise LLMError("All AI providers failed or none configured:\n  " + "\n  ".join(errors))
