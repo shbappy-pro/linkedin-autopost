@@ -98,6 +98,28 @@ def _clean(post):
     return post.strip()
 
 
+TAG = re.compile(r"(?<![\w#])#\w+")
+TAG_MAP = {
+    "motion": ["#MotionDesign", "#AfterEffects"], "brand": ["#Branding", "#BrandIdentity"],
+    "logo": ["#LogoDesign", "#Branding"], "ui": ["#UIUX", "#UXDesign"], "ux": ["#UIUX", "#UXDesign"],
+    "typograph": ["#Typography"], "social": ["#SocialMediaDesign"], "commerce": ["#Ecommerce"],
+    "shopify": ["#Shopify", "#Ecommerce"], "freelanc": ["#Freelancing"], "ai": ["#AIDesign"],
+    "figma": ["#Figma", "#UIDesign"], "bangladesh": ["#Bangladesh"],
+}
+
+
+def ensure_hashtags(post, keyword, topic, need):
+    """Guarantee at least `need` hashtags on the last line."""
+    have = TAG.findall(post)
+    if len(have) >= need:
+        return post
+    text = f"{keyword} {topic}".lower()
+    tags = [t for k, v in TAG_MAP.items() if k in text for t in v]
+    tags += ["#GraphicDesign", "#DesignTips", "#CreativeDesign"]
+    add = [t for t in dict.fromkeys(tags) if t.lower() not in {h.lower() for h in have}]
+    return post.rstrip() + "\n\n" + " ".join(have + add[: need - len(have) + 1])
+
+
 def similarity(a, b):
     return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
 
@@ -162,6 +184,12 @@ def generate(cfg, history, attempts=4):
         if not (min_len * 0.7 <= len(post) <= max_len * 1.3):
             problems.append(f"post was {len(post)} characters, must be {min_len}-{max_len}.")
             continue
+        min_tags = cfg["hashtags"][0]
+        if len(TAG.findall(post)) < min_tags:
+            if i < attempts - 1 and not any("hashtag" in p for p in problems):
+                problems.append(f"the post had no hashtags; end with {min_tags}-{cfg['hashtags'][1]} hashtags on the last line.")
+                continue
+            post = ensure_hashtags(post, str(data.get("keyword", "")), topic, min_tags)
         kw = str(data.get("keyword", "")).strip().lower()
         if kw and kw not in post[:200].lower() and i < attempts - 1:
             problems.append(f'the keyword "{kw}" was not in the first 150 characters.')
