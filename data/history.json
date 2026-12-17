@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "date": "2026-12-17",
+    "topic": "The 3-step motion design hierarchy used by pro designers",
+    "pillar": "Career growth for designers in Bangladesh and South Asia",
+    "format": "Step-by-step mini process",
+    "provider": "groq/qwen/qwen3.8-27b",
+    "hook": "Most motion design feels expensive because of one thing: hierarchy.\n\nI see many talented graphic designers in Bangladesh focus heavily on flashy transitions.\n\nBut clients do not buy transitions.\nThey buy clarity.\n\nHere is the 3-step process I use to make movement feel premium.\n\n1. Map the visual wei",
+    "id": "urn:li:share:7539471178604720131",
+    "keyword": "motion design",
+    "image": true
+  }
+]
