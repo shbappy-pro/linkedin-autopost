@@ -9,5 +9,16 @@
     "id": "urn:li:share:7539471178604720131",
     "keyword": "motion design",
     "image": true
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "Secondary motion layering for premium feel",
+    "pillar": "Motion design principles that make brands look premium",
+    "format": "Short story from a project, then the lesson",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "One subtle second‑hand animation turned a plain reel into a premium showcase—motion design lives in nuance.\n\nI was polishing a product video for Lubdok. The main animation was a clean slide‑in of the shoe. It looked good, but something was missing. The brand wanted a “luxury” feel without adding ext",
+    "id": "urn:li:share:7539630074497531905",
+    "keyword": "motion design",
+    "image": true
   }
 ]
