@@ -1,23 +1,15 @@
-Most graphic designers in Bangladesh get stuck charging per asset instead of charging for momentum.
+Why pairing fonts can hurt your brand — single typeface wins. In typography, consistency beats contrast.
 
-When I started out, I billed per banner or per social post. The client treated me like a hand on a mouse, and the income was unpredictable.
+I’ve worked with 500+ projects and seen the same problem time after time: designers feel compelled to pair fonts for every brand. The result? Inconsistent weight, conflicting styles, and extra maintenance.
 
-Moving to retainers took a simple four-step shift in how I presented the work:
+A single typeface with variable weights, italics and condensed styles gives you:
 
-1. Audit the cadence, not just the visuals.
-Look at how often the brand actually publishes. Most e-commerce stores need 12-16 visual touchpoints monthly across ads, email, and social.
+• One source of truth – no mismatch across platforms.
+• Easier updates – tweak weight once, propagate everywhere.
+• Clear hierarchy – weight and style, not a second family.
 
-2. Package an operational outcome.
-Instead of pitching 10 banners, pitch a monthly creative refresh pack that covers 3 campaign angles and 2 promo bursts.
+I use this system in Lubdok and The ETC. It cuts prep time by 40% and lets copywriters focus on content, not font choices.
 
-3. Set a predictable review cycle.
-Give them two review windows per month instead of endless Slack pings. Clients respect boundaries when they are framed as quality control.
+What’s your experience? Have you tried a single‑typeface approach for a brand? Tell me what worked or didn’t.
 
-4. Report performance context.
-At month-end, do not just send a Google Drive link. Add a short note noting which visual formats drove the best response.
-
-Clients rarely want to manage five micro-invoices. They want reliable creative output without the babysitting.
-
-For those working with ongoing clients, what was the turning point that helped you move from one-off tasks to retainers?
-
-#GraphicDesign #CareerGrowth #CreativeLead #DesignBusiness
+#GraphicDesign #Typography #BrandIdentity #TypeDesign
