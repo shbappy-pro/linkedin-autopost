@@ -20,5 +20,16 @@
     "id": "urn:li:share:7539630074497531905",
     "keyword": "motion design",
     "image": true
+  },
+  {
+    "date": "2026-12-19",
+    "topic": "Microinteractions aren’t a universal fix",
+    "pillar": "UI/UX fundamentals and common mistakes",
+    "format": "Contrarian opinion with reasoning",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "Microinteractions are not a free upgrade for every UI/UX design.\n\nI see designers add a hover sparkle, a loading bounce, or a success tick to every element. It feels modern, but it also adds hidden cost.\n\n1️⃣ Cognitive load – each animation asks the brain to interpret a new cue. Too many cues dilute",
+    "id": "urn:li:share:7539985954460041216",
+    "keyword": "UI/UX design",
+    "image": true
   }
 ]
