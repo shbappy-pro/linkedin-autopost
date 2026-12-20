@@ -1,15 +1,16 @@
-Why pairing fonts can hurt your brand — single typeface wins. In typography, consistency beats contrast.
+A high‑contrast first frame in motion design can double your reel CTR.
 
-I’ve worked with 500+ projects and seen the same problem time after time: designers feel compelled to pair fonts for every brand. The result? Inconsistent weight, conflicting styles, and extra maintenance.
+When a shopper scrolls, the first few milliseconds decide if they stay. Use contrast deliberately.
 
-A single typeface with variable weights, italics and condensed styles gives you:
+1️⃣ Choose a dominant brand color vs a neutral background. The difference in luminance should be at least 3:1 to stand out on mobile screens.
 
-• One source of truth – no mismatch across platforms.
-• Easier updates – tweak weight once, propagate everywhere.
-• Clear hierarchy – weight and style, not a second family.
+2️⃣ Pair the contrast with a quick, 0.3‑second scale‑up animation on the product. It signals movement without delaying the message.
 
-I use this system in Lubdok and The ETC. It cuts prep time by 40% and lets copywriters focus on content, not font choices.
+3️⃣ Add a concise text overlay that uses the same high‑contrast palette. Keep it under 3 words – “Sale”, “New”, “20% Off”.
 
-What’s your experience? Have you tried a single‑typeface approach for a brand? Tell me what worked or didn’t.
+4️⃣ End the first two seconds with a subtle fade to the next frame, preserving the visual hierarchy and prompting the next swipe.
 
-#GraphicDesign #Typography #BrandIdentity #TypeDesign
+I’ve tested this on dozens of Instagram and TikTok reels for Lubdok; the engagement lift was noticeable within a week. The key is consistency – the contrast cue becomes a visual trigger for your audience.
+
+What contrast tricks have you found most effective in your e‑commerce motion assets?
+#GraphicDesign #EcommerceDesign #MotionDesign #SocialMediaDesign #BrandIdentity
