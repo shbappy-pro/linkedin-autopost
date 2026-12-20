@@ -7,6 +7,7 @@ import sys
 
 import yaml
 
+import facebook
 from card import Card
 from generate import generate
 from linkedin import TokenExpired, person_urn, publish
@@ -76,6 +77,22 @@ def from_evergreen(history):
     return None
 
 
+def cross_post_facebook(item):
+    """Same post, in Bangla, to the SH Bappy Facebook Page. Never stops the LinkedIn run."""
+    if not facebook.enabled():
+        return None
+    try:
+        bn, prov = facebook.to_bangla(item["post"])
+        fb_id = facebook.publish_photo(item.get("image"), bn)
+        print(f"Facebook (SH Bappy) published: {fb_id}  [Bangla via {prov}]")
+        return fb_id
+    except Exception as e:  # noqa: BLE001
+        alert("Facebook cross-post failed today",
+              f"The LinkedIn post went out, but posting it to the SH Bappy Facebook Page failed:\n\n```\n{e}\n```\n"
+              "If it says the token is invalid, make a new Page token and update the FB_PAGE_TOKEN secret.")
+        return None
+
+
 def main():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
     history = load_history()
@@ -115,6 +132,13 @@ def main():
 
     if dry:
         (DATA / "last_draft.txt").write_text(item["post"], "utf-8")
+        if facebook.enabled() or os.getenv("FB_PREVIEW"):
+            try:
+                bn, prov = facebook.to_bangla(item["post"])
+                (DATA / "last_draft_bn.txt").write_text(bn, "utf-8")
+                print(f"\nFACEBOOK (SH Bappy, Bangla via {prov}):\n" + "-" * 60 + f"\n{bn}\n" + "-" * 60)
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::Bangla translation failed: {e}")
         print("\nDRY_RUN — nothing was posted. The card image is saved as data/last_draft_card.png "
               "(download it from this run's 'draft' artifact).")
         return 0
@@ -130,6 +154,7 @@ def main():
         return 1
 
     print(f"Published: {post_id}")
+    fb_id = cross_post_facebook(item)
     if "_file" in item:
         done = DATA / "posted_queue"
         done.mkdir(exist_ok=True)
@@ -140,7 +165,7 @@ def main():
     history.append({
         "date": today, "topic": item["topic"], "pillar": item["pillar"], "format": item["format"],
         "provider": item["provider"], "hook": item["post"][:300], "id": post_id,
-        "keyword": item.get("keyword", ""), "image": had_image,
+        "keyword": item.get("keyword", ""), "image": had_image, "facebook_id": fb_id,
     })
     HISTORY.write_text(json.dumps(history, indent=2, ensure_ascii=False), "utf-8")
     posts = DATA / "posts"

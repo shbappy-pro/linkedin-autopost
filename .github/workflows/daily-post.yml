@@ -56,6 +56,8 @@ jobs:
           LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
           LINKEDIN_TOKEN_EXPIRES: ${{ secrets.LINKEDIN_TOKEN_EXPIRES }}
           LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python src/main.py
 
       - name: Keep the draft (text + card image) for download
@@ -65,6 +67,7 @@ jobs:
           name: draft
           path: |
             data/last_draft.txt
+            data/last_draft_bn.txt
             data/last_draft_card.png
           if-no-files-found: ignore
 

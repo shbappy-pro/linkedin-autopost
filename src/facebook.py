@@ -1,0 +1,55 @@
+"""Cross-post the day's LinkedIn post to the SH Bappy Facebook Page, in Bangla.
+
+Same card image (1080x1350 already fits the Facebook feed), caption translated to
+natural Bangla by the same free AI providers. Needs two repo secrets:
+FB_PAGE_ID and FB_PAGE_TOKEN (a never-expiring Page token with pages_manage_posts).
+"""
+import json
+import os
+import re
+
+import requests
+
+from llm import complete
+
+GRAPH = "https://graph.facebook.com/" + (os.getenv("FB_API_VERSION") or "v25.0")
+
+PROMPT = """Translate this LinkedIn post into natural, fluent Bangla (Bengali script) for a Facebook Page.
+Rules:
+- Write it the way a Bangladeshi designer would actually say it, not word-for-word.
+- Keep design/tool terms people use in English as they are (Figma, UI/UX, typography, motion, brand, client...).
+- Keep the same line breaks, numbering and the closing question.
+- Keep the hashtags exactly as they are, in English, on the last line.
+- No extra intro or notes.
+Reply as JSON only: {{"post": "<the Bangla post>"}}
+
+POST:
+{post}
+"""
+
+
+def enabled():
+    return bool(os.getenv("FB_PAGE_ID", "").strip() and os.getenv("FB_PAGE_TOKEN", "").strip())
+
+
+def to_bangla(post):
+    text, provider = complete(PROMPT.format(post=post))
+    m = re.search(r"\{.*\}", text, re.S)
+    bn = json.loads(m.group(0), strict=False)["post"].strip() if m else text.strip()
+    if not re.search(r"[\u0980-\u09FF]", bn):
+        raise ValueError("translation came back without Bangla text")
+    return bn, provider
+
+
+def publish_photo(image_path, caption):
+    page, token = os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
+    if image_path:
+        with open(image_path, "rb") as fh:
+            r = requests.post(f"{GRAPH}/{page}/photos", timeout=120, files={"source": fh},
+                              data={"caption": caption, "published": "true", "access_token": token})
+    else:
+        r = requests.post(f"{GRAPH}/{page}/feed", timeout=60, data={"message": caption, "access_token": token})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Facebook API error {r.status_code}: {r.text[:400]}")
+    d = r.json()
+    return d.get("post_id") or d.get("id")
