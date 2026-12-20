@@ -8,6 +8,7 @@ import sys
 import yaml
 
 import facebook
+import instagram
 from card import Card
 from generate import generate
 from linkedin import TokenExpired, person_urn, publish
@@ -93,6 +94,24 @@ def cross_post_facebook(item):
         return None
 
 
+def cross_post_instagram(item):
+    """Same card + the original English caption to the Instagram account linked to the SH Bappy Page."""
+    if not facebook.enabled():
+        return None
+    try:
+        ig_id = instagram.publish(item.get("image"), item["post"])
+        if ig_id:
+            print(f"Instagram published: {ig_id}")
+        else:
+            print("Instagram: no account linked to the Facebook Page yet - skipped")
+        return ig_id
+    except Exception as e:  # noqa: BLE001
+        alert("Instagram cross-post failed today",
+              f"The LinkedIn post went out, but posting it to Instagram failed:\n\n```\n{e}\n```\n"
+              "If it mentions permissions, the Page token needs instagram_basic and instagram_content_publish.")
+        return None
+
+
 def main():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
     history = load_history()
@@ -155,6 +174,7 @@ def main():
 
     print(f"Published: {post_id}")
     fb_id = cross_post_facebook(item)
+    ig_id = cross_post_instagram(item)
     if "_file" in item:
         done = DATA / "posted_queue"
         done.mkdir(exist_ok=True)
@@ -165,7 +185,7 @@ def main():
     history.append({
         "date": today, "topic": item["topic"], "pillar": item["pillar"], "format": item["format"],
         "provider": item["provider"], "hook": item["post"][:300], "id": post_id,
-        "keyword": item.get("keyword", ""), "image": had_image, "facebook_id": fb_id,
+        "keyword": item.get("keyword", ""), "image": had_image, "facebook_id": fb_id, "instagram_id": ig_id,
     })
     HISTORY.write_text(json.dumps(history, indent=2, ensure_ascii=False), "utf-8")
     posts = DATA / "posts"

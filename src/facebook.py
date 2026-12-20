@@ -125,6 +125,12 @@ def check():
     print("Page:", info.get("name"), "| followers:", info.get("followers_count"), "| error:", info.get("error"))
     print("Type:", dbg.get("type"), "| valid:", dbg.get("is_valid"), "| scopes:", ",".join(dbg.get("scopes", [])))
     print("Expires:", "never" if not exp else dt.datetime.utcfromtimestamp(exp).date())
+    try:
+        ig = requests.get(f"{GRAPH}/{page}", params={"fields": "instagram_business_account{username}",
+                                                      "access_token": token}, timeout=30).json()
+        print("Instagram:", (ig.get("instagram_business_account") or {}).get("username") or "not linked", ig.get("error", ""))
+    except Exception as e:  # noqa: BLE001
+        print("Instagram check failed:", e)
     ok = dbg.get("is_valid") and dbg.get("type") == "PAGE" and "pages_manage_posts" in dbg.get("scopes", [])
     return 0 if ok else 1
 
