@@ -1,13 +1,12 @@
-কখনও ভেবেছেন, স্প্লিট-স্ক্রিন অ্যানিমেশন কীভাবে আপনার সোশ্যাল অ্যাডের ক্লিক-থ্রু বেড়ে দিতে পারে?
+প্রতিটি swipe-এর একটির মতো checkout-এর অনুভূতি চান? product carousel-এর animating দিয়ে e-commerce design-এর নিয়মগুলো বুঝে নিন, যাতে conversion বাড়তে পারে।
 
-মোশন ডিজাইন শুধু ফ্ল্যাশি ট্রানজিশনের জন্য নয়—এটা আসলে ক্রেতার চোখ অফারের দিকে যেভাবে গাইড করবেন, তার ব্যাপার।
+1. একটা clear focal point রাখুন। background fade করার সময় product-এর উপরের subtle zoom-in দিন। এতে eye সবসময় item-এ থাকবে এবং action-এর signal পাবেন।
+2. CTA-র জন্য motion cue যোগ করুন। “Add to Cart” button-এর উপর gentle bounce বা pulse দিলে users-কে বুঝতে হবে পরবর্তীতে কী করবেন।
+3. Transitions ০.৬ সেকেন্ডের কম রাখুন। দ্রুত motion responsive মনে হয়; ধীরগতির motion চটকুটে লাগে না।
+4. Slide-এর order test করুন। প্রথমে popular variant দিন, তারপর discount, সবশেষে call-to-action। এতে naturally মনে হবে দ্রুত action নিতে হবে।
 
-1. স্প্লিট-স্ক্রিন রিভিল: বাঁ পাশে প্রোডাক্ট, ডানে ইউজ-কেস। দুই পাশের ভার্ডানেস বা ওজন সমান রাখুন।
-2. প্রোডাক্ট সাইডে একটা সাবটল 3D টিল্ট দেন, যাতে ভিউয়াররা স্ক্রোল করলে একটা পপ-আপ ইফেক্ট পান।
-3. শেষে একটা বোল্ড CTA ওভারলে দিন, যা স্প্লিট-স্ক্রিন শিফটের সাথে সিঙ্কে অ্যানিমেট করবে।
-4. মোশন ২ সেকেন্ডের কম রাখুন; দ্রুত হলেই ঝাঁকে থাকতে পারবেন।
-5. মোবাইলে প্রথমবার টেস্ট করুন অ্যাডের টাইমিং; বেশি ট্রাফিক আসে ফোন থেকে।
+আপনার পরবর্তী carousel-এ এগুলো try করুন এবং watches the clicks climb করুন।
 
-আপনার ক্যাম্পেইনে কোন স্প্লিট-স্ক্রিন ট্রিকগুলো সবচেয়ে বেশি কাজ করেছে, শুনে নিতে চাই?
+আপনার brand-এ কোন animation sequence-এর conversion rate সবচেয়ে বেশি ছিল?
 
-#MotionDesign #SocialMediaDesign #ECommerceDesign #CreativeLead #ShopifyStoreDesign
+#GraphicDesign #UXDesign #EcommerceDesign #ProductCarousel #SocialMediaDesign
