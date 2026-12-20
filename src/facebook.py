@@ -10,7 +10,7 @@ import re
 
 import requests
 
-from llm import complete
+from llm import LLMError, _gemini, complete
 
 GRAPH = "https://graph.facebook.com/" + (os.getenv("FB_API_VERSION") or "v25.0")
 
@@ -20,6 +20,8 @@ Rules:
 - Keep design/tool terms people use in English as they are (Figma, UI/UX, typography, motion, brand, client...).
 - Keep the same line breaks, numbering and the closing question.
 - Keep the hashtags exactly as they are, in English, on the last line.
+- Use standard Bangladeshi চলিত ভাষা, always address the reader as "আপনি" (দিন, রাখুন — never দেন/করো).
+- Every sentence must make sense to a Bangla reader; rephrase instead of translating literally.
 - No extra intro or notes.
 Reply as JSON only: {{"post": "<the Bangla post>"}}
 
@@ -32,11 +34,22 @@ def enabled():
     return bool(os.getenv("FB_PAGE_ID", "").strip() and os.getenv("FB_PAGE_TOKEN", "").strip())
 
 
+def _ask(prompt):
+    """Gemini first: it writes far better Bangla than the small free models. Others only as backup."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if key:
+        try:
+            return _gemini(prompt, key)
+        except (LLMError, requests.RequestException) as e:
+            print(f"::warning::Gemini translation failed, trying other providers: {str(e)[:200]}")
+    return complete(prompt)
+
+
 def to_bangla(post, attempts=3):
     """Translate with the free AI providers; retries with a firmer instruction if the reply is not Bangla."""
     prompt, last = PROMPT.format(post=post), ""
     for _ in range(attempts):
-        text, provider = complete(prompt)
+        text, provider = _ask(prompt)
         m = re.search(r"\{.*\}", text, re.S)
         try:
             bn = json.loads(m.group(0), strict=False)["post"].strip() if m else text.strip()
