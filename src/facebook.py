@@ -53,3 +53,23 @@ def publish_photo(image_path, caption):
         raise RuntimeError(f"Facebook API error {r.status_code}: {r.text[:400]}")
     d = r.json()
     return d.get("post_id") or d.get("id")
+
+
+def check():
+    """Prints which Page the token belongs to and when it expires. Never prints the token."""
+    import datetime as dt
+    page, token = os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
+    info = requests.get(f"{GRAPH}/{page}", params={"fields": "name,followers_count", "access_token": token},
+                        timeout=30).json()
+    dbg = requests.get(f"{GRAPH}/debug_token", params={"input_token": token, "access_token": token},
+                       timeout=30).json().get("data", {})
+    exp = dbg.get("expires_at") or 0
+    print("Page:", info.get("name"), "| followers:", info.get("followers_count"), "| error:", info.get("error"))
+    print("Type:", dbg.get("type"), "| valid:", dbg.get("is_valid"), "| scopes:", ",".join(dbg.get("scopes", [])))
+    print("Expires:", "never" if not exp else dt.datetime.utcfromtimestamp(exp).date())
+    ok = dbg.get("is_valid") and dbg.get("type") == "PAGE" and "pages_manage_posts" in dbg.get("scopes", [])
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(check())
