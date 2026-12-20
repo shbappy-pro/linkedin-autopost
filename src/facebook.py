@@ -32,13 +32,25 @@ def enabled():
     return bool(os.getenv("FB_PAGE_ID", "").strip() and os.getenv("FB_PAGE_TOKEN", "").strip())
 
 
-def to_bangla(post):
-    text, provider = complete(PROMPT.format(post=post))
-    m = re.search(r"\{.*\}", text, re.S)
-    bn = json.loads(m.group(0), strict=False)["post"].strip() if m else text.strip()
-    if not re.search(r"[\u0980-\u09FF]", bn):
-        raise ValueError("translation came back without Bangla text")
-    return bn, provider
+def to_bangla(post, attempts=3):
+    """Translate with the free AI providers; retries with a firmer instruction if the reply is not Bangla."""
+    prompt, last = PROMPT.format(post=post), ""
+    for _ in range(attempts):
+        text, provider = complete(prompt)
+        m = re.search(r"\{.*\}", text, re.S)
+        try:
+            bn = json.loads(m.group(0), strict=False)["post"].strip() if m else text.strip()
+        except (ValueError, KeyError):
+            bn = text.strip()
+        bangla = len(re.findall(r"[\u0980-\u09FF]", bn))
+        letters = len(re.findall(r"[A-Za-z\u0980-\u09FF]", bn)) or 1
+        if bangla / letters > 0.4:
+            return bn, provider
+        last = bn[:200]
+        print(f"::warning::translation attempt was not Bangla ({provider}): {last!r}")
+        prompt = (PROMPT.format(post=post) + "\nYour last answer was NOT in Bangla. The whole post MUST be written "
+                  "in Bengali script (বাংলা). Only design/tool words and hashtags may stay in English.")
+    raise ValueError("translation came back without Bangla text: " + last)
 
 
 def publish_photo(image_path, caption):
