@@ -10,7 +10,7 @@ import re
 
 import requests
 
-from llm import LLMError, _gemini, complete
+from llm import LLMError, _gemini_models, complete
 
 GRAPH = "https://graph.facebook.com/" + (os.getenv("FB_API_VERSION") or "v25.0")
 
@@ -34,12 +34,45 @@ def enabled():
     return bool(os.getenv("FB_PAGE_ID", "").strip() and os.getenv("FB_PAGE_TOKEN", "").strip())
 
 
+def _gemini_translate(prompt, key):
+    """Gemini with thinking off and a long timeout: translation needs no reasoning, and the
+    'thinking' default is what made the flash models time out. Lite models are tried too."""
+    models = _gemini_models(key)
+    lite = [m for m in models if "lite" in m]
+    order = list(dict.fromkeys(models[:3] + lite[:2]))
+    last = None
+    for model in order:
+        for thinking in (True, False):
+            cfg = {"temperature": 0.4, "responseMimeType": "application/json"}
+            if thinking:
+                cfg["thinkingConfig"] = {"thinkingBudget": 0}
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  params={"key": key}, timeout=150,
+                                  json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": cfg})
+            except requests.RequestException as e:
+                last = f"{model}: {e.__class__.__name__}"
+                break
+            if r.status_code == 400 and thinking:
+                continue  # this model does not accept the thinking setting - ask again without it
+            if r.ok:
+                try:
+                    return r.json()["candidates"][0]["content"]["parts"][0]["text"], f"gemini/{model}"
+                except (KeyError, IndexError):
+                    last = f"{model}: empty"
+                    break
+            last = f"{model}: HTTP {r.status_code}"
+            break
+        print(f"::warning::Gemini translation {last}")
+    raise LLMError(last or "no Gemini model")
+
+
 def _ask(prompt):
     """Gemini first: it writes far better Bangla than the small free models. Others only as backup."""
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if key:
         try:
-            return _gemini(prompt, key)
+            return _gemini_translate(prompt, key)
         except (LLMError, requests.RequestException) as e:
             print(f"::warning::Gemini translation failed, trying other providers: {str(e)[:200]}")
     return complete(prompt)
