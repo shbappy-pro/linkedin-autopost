@@ -1,14 +1,19 @@
-Motion design that animates the ‘Add to Cart’ button on Instagram Reels can boost your sales.
+Most e-commerce reels don’t need more effects. They need better eases.
 
-When a viewer sees a product in motion, the next step is to make the purchase action feel inevitable. A subtle animation on the ‘Add to Cart’ button right before the Reel ends can turn a glance into a click.
+I see this constantly in motion design work. Brands add flashier transitions thinking it will boost sales. It usually does the opposite.
 
-1. Keep the animation under 0.8 seconds. Quick pulse or scale draws attention without slowing the Reel.
-2. Sync the motion with the product reveal. Align the button’s pop to the moment the product lands in view.
-3. Use brand‑consistent easing. A 300‑ms ease‑out feels natural; avoid bouncy curves that look cheap.
-4. Add a brief tactile cue. A slight shadow shift or color flash signals interactivity on tap.
+If your product zooms in with a linear ease, it feels like a PowerPoint slide. It lacks weight. It feels "cheap" because real objects have mass and resistance.
 
-Test these tweaks with A/B variations and watch the click‑through rate rise. The key is to make the motion feel like a natural continuation of the story, not a separate afterthought.
+Here are 3 quick fixes I use on Lubdok campaigns:
 
-What motion tricks have you tried to nudge shoppers on short‑form video?
+1. Slow down the entry. Give your hero product at least 0.4s to settle. Watchers need time to absorb the details. Rushing feels desperate.
 
-#GraphicDesign #MotionDesign #EcommerceDesign #SocialMediaDesign #AddToCart
+2. Use soft exits. Don't let items snap off-screen. A gentle deceleration keeps the visual flow smooth and premium.
+
+3. Match the brand voice. A luxury watch needs heavy, slow movements. A soft drink can be bouncy and fast. The physics must match the product personality.
+
+Good easing is invisible when done right. You just see a polished brand instead of a messy video.
+
+What’s the hardest easing curve to get right in your current workflow?
+
+#MotionDesign #EcommerceBranding #CreativeDesign #AfterEffects #ProductAnimation
