@@ -1,12 +1,14 @@
-প্রতিটি swipe-এর একটির মতো checkout-এর অনুভূতি চান? product carousel-এর animating দিয়ে e-commerce design-এর নিয়মগুলো বুঝে নিন, যাতে conversion বাড়তে পারে।
+Instagram Reels-এ ‘Add to Cart’ বাটনে Motion design যোগ করলেই কিন্তু সেলস উল্লেখযোগ্যভাবে বেড়ে যেতে পারে।
 
-1. একটা clear focal point রাখুন। background fade করার সময় product-এর উপরের subtle zoom-in দিন। এতে eye সবসময় item-এ থাকবে এবং action-এর signal পাবেন।
-2. CTA-র জন্য motion cue যোগ করুন। “Add to Cart” button-এর উপর gentle bounce বা pulse দিলে users-কে বুঝতে হবে পরবর্তীতে কী করবেন।
-3. Transitions ০.৬ সেকেন্ডের কম রাখুন। দ্রুত motion responsive মনে হয়; ধীরগতির motion চটকুটে লাগে না।
-4. Slide-এর order test করুন। প্রথমে popular variant দিন, তারপর discount, সবশেষে call-to-action। এতে naturally মনে হবে দ্রুত action নিতে হবে।
+একজন ভিউয়ার যখন কোনো প্রোডাক্টের মোশন বা মুভমেন্ট দেখেন, তখন তাঁর অবচেতন মনেই কেনার আগ্রহ তৈরি করাটা জরুরি। আর Reel-টি শেষ হওয়ার ঠিক আগমুহূর্তে ‘Add to Cart’ বাটনে একটা সূক্ষ্ম অ্যানিমেশন এক পলকের দেখাকে সরাসরি ক্লিকে রূপান্তর করতে পারে।
 
-আপনার পরবর্তী carousel-এ এগুলো try করুন এবং watches the clicks climb করুন।
+১. অ্যানিমেশনটি ০.৮ সেকেন্ডের মধ্যেই রাখুন। হালকা pulse বা scale অ্যানিমেশন Reel-এর স্বাভাবিক গতি না কমিয়েই মানুষের নজর কাড়ে।
+২. প্রোডাক্ট রিভিলের সাথে মোশনের টাইমিং মেলান। প্রোডাক্টটি স্ক্রিনে পুরোপুরি দৃশ্যমান হওয়ার মুহূর্তেই বাটনটিতে pop ইফেক্ট দিন।
+৩. ব্র্যান্ডের সাথে যায় এমন easing ব্যবহার করুন। একটা ৩০০-মিলিসেকেন্ডের ease-out বেশ ন্যাচারাল লাগে; অতিরিক্ত bouncy কার্ভ এড়িয়ে চলুন, এতে কোয়ালিটি সস্তা মনে হতে পারে।
+৪. আলতো একটা tactile cue যোগ করুন। হালকা শ্যাডোর পরিবর্তন বা কালার ফ্ল্যাশ বুঝিয়ে দেয় যে এখানে ট্যাপ করা যাবে।
 
-আপনার brand-এ কোন animation sequence-এর conversion rate সবচেয়ে বেশি ছিল?
+A/B টেস্টিংয়ের মাধ্যমে এই পরিবর্তনগুলো পরখ করে দেখুন, দেখবেন click-through rate আগের চেয়ে বাড়ছে। আসল ট্রিকটা হলো, পুরো মোশনটা যেন আপনার ভিজ্যুয়াল স্টোরিরই একটা স্বাভাবিক অংশ মনে হয়, আলাদা কিছু নয়।
 
-#GraphicDesign #UXDesign #EcommerceDesign #ProductCarousel #SocialMediaDesign
+শর্ট-ফর্ম ভিডিওতে ক্রেতাদের দৃষ্টি আকর্ষণ করতে আপনি কী ধরনের motion ট্রিকস ব্যবহার করেছেন?
+
+#GraphicDesign #MotionDesign #EcommerceDesign #SocialMediaDesign #AddToCart
