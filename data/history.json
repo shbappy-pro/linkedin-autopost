@@ -31,5 +31,16 @@
     "id": "urn:li:share:7539985954460041216",
     "keyword": "UI/UX design",
     "image": true
+  },
+  {
+    "date": "2026-12-20",
+    "topic": "Variable fonts for scalable brand typography",
+    "pillar": "Brand identity and typography decisions",
+    "format": "Numbered list of 3-5 practical tips",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "Variable fonts bring typography flexibility that keeps your brand consistent across every device.\n\n1. Choose a variable font family that offers at least weight and width axes. It gives you the ability to fine‑tune hierarchy without loading multiple files.\n2. Define a core weight range for primary br",
+    "id": "urn:li:share:7540353278149230592",
+    "keyword": "typography",
+    "image": true
   }
 ]
