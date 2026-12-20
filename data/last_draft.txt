@@ -1,21 +1,13 @@
-Your product reel looks slick. But it is costing you sales.
+Ever wondered how a split‑screen animation can boost your social ad’s click‑through?
 
-I see this constantly in e-commerce design audits for fashion and electronics brands on Shopify.
+Motion design isn't just about flashy transitions—it's about guiding the buyer’s eye toward the offer.
 
-We love the 360-degree spin. It feels complete. It shows every angle.
+1. Split‑screen reveal: Show product on left, use‑case on right. Keep both sides equal weight.
+2. Add a subtle 3D tilt to the product side so it pops as viewers scroll.
+3. End with a bold CTA overlay that animates in sync with the split‑screen shift.
+4. Keep the motion under 2 seconds; faster keeps attention.
+5. Test the timing on mobile first; most traffic comes from phones.
 
-But users on mobile do not want to pause and drag a slider. They swipe. If your hero video makes them stop to interact, they leave.
+What split‑screen tricks have you seen work best in your campaigns?
 
-Here are three practical fixes I use to keep the polish without killing the flow.
-
-1. Stop forcing the spin. Show the product from two static angles instead. A cut from front to side feels premium and requires zero effort from the viewer. It respects their thumb.
-
-2. Use speed to guide attention. A slow, deliberate pan looks expensive. A fast zoom feels frantic. Keep cuts under one second to maintain rhythm, but let the key detail breathe for half a second longer.
-
-3. Match the motion to the material. Soft fabrics need slower, smoother easing. Hard plastics can handle sharper, snappier cuts. If a t-shirt snaps into place like a car door, the texture feels wrong. The motion defines the object, not the other way around.
-
-Quality is not about adding more effects. It is about removing friction.
-
-What is the one motion trend you have completely stopped using?
-
-#MotionDesign #Shopify #ECCommerce #SocialMediaCreatives #DesignTips
+#MotionDesign #SocialMediaDesign #ECommerceDesign #CreativeLead #ShopifyStoreDesign
