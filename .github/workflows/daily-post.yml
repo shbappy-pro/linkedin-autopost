@@ -4,6 +4,13 @@ on:
   schedule:
     # 03:20 UTC = 9:20 AM Bangladesh time, every day. Change to taste: https://crontab.guru
     - cron: "20 3 * * *"
+    # GitHub often runs schedules hours late or skips them, so a few backup times follow.
+    # Only the first one that runs posts; the rest see "Already posted today" and stop.
+    - cron: "47 3 * * *"
+    - cron: "17 4 * * *"
+    - cron: "47 4 * * *"
+    - cron: "37 5 * * *"
+    - cron: "37 7 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
