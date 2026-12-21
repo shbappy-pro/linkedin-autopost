@@ -2,6 +2,10 @@
 #  LinkedIn Auto-Post — আপনার সেটিংস (শুধু এই ফাইলটা এডিট করলেই হবে)
 # ============================================================
 
+# দিনে কয়টা পোস্ট, বাংলাদেশ সময়ে (প্রতিটা সময়ে একটা করে; GitHub দেরি করলেও পরের ব্যাকআপ রানে যাবে)
+schedule:
+  slots_bd: ["09:20", "14:20", "20:20"]
+
 # আপনি কে — AI এই পরিচয় থেকে আপনার গলায় লিখবে
 author:
   name: "Sahkil Hossen (SH Bappy)"
@@ -82,7 +86,7 @@ image_card:
   avatar: "assets/avatar.png"
   logo: "assets/logo.png"
   initials: "SH"
-  footer_name: "Sahkil Hossen"
+  footer_name: "SH Bappy"
   footer_role: "Motion & Graphics Designer · UI/UX"
   footer_cta: "Save for later ↗"
   # ফন্ট (assets/fonts-এ রাখা, চাইলে নিজের .ttf/.otf দিয়ে বদলান)

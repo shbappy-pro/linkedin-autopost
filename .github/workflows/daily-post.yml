@@ -2,15 +2,18 @@ name: Daily LinkedIn post
 
 on:
   schedule:
-    # 03:20 UTC = 9:20 AM Bangladesh time, every day. Change to taste: https://crontab.guru
+    # 3 posts a day (Bangladesh time 09:20, 14:20, 20:20 = UTC 03:20, 08:20, 14:20).
+    # GitHub often runs schedules late or skips them, so each slot has backup times; the script
+    # posts only when a slot is due and not done yet, so the extra runs simply stop.
     - cron: "20 3 * * *"
-    # GitHub often runs schedules hours late or skips them, so a few backup times follow.
-    # Only the first one that runs posts; the rest see "Already posted today" and stop.
-    - cron: "47 3 * * *"
-    - cron: "17 4 * * *"
-    - cron: "47 4 * * *"
-    - cron: "37 5 * * *"
-    - cron: "37 7 * * *"
+    - cron: "50 3 * * *"
+    - cron: "35 4 * * *"
+    - cron: "20 8 * * *"
+    - cron: "50 8 * * *"
+    - cron: "35 9 * * *"
+    - cron: "20 14 * * *"
+    - cron: "50 14 * * *"
+    - cron: "35 15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

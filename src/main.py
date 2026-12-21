@@ -116,11 +116,21 @@ def main():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
     history = load_history()
     dry = os.getenv("DRY_RUN", "").lower() in ("1", "true", "yes")
-    today = dt.date.today().isoformat()
+    now_bd = dt.datetime.now(dt.timezone(dt.timedelta(hours=6)))
+    today = now_bd.date().isoformat()
+    slots = (cfg.get("schedule") or {}).get("slots_bd") or ["09:20"]
+    due = sum(1 for t in slots if now_bd.strftime("%H:%M") >= t)
+    done = sum(1 for h in history if h["date"] == today)
 
-    if not dry and any(h["date"] == today for h in history) and not os.getenv("FORCE"):
-        print("Already posted today — skipping.")
+    if not dry and done >= due and not os.getenv("FORCE"):
+        print(f"Nothing due: {done} of {len(slots)} posts made today, next slot not reached yet — skipping.")
         return 0
+    last = max((h.get("time", "") for h in history if h["date"] == today), default="")
+    if not dry and last and not os.getenv("FORCE"):
+        gap = (now_bd - dt.datetime.fromisoformat(last)).total_seconds() / 3600
+        if gap < 3:  # a late run must not stack two posts close together
+            print(f"Last post was {gap:.1f} h ago — waiting for the next run so posts stay spread out.")
+            return 0
 
     check_token_expiry()
 
@@ -139,7 +149,7 @@ def main():
 
     if item.get("card") and cfg.get("image_card", {}).get("enabled", True):
         try:
-            name = "last_draft_card.png" if dry else f"cards/{today}.png"
+            name = "last_draft_card.png" if dry else f"cards/{today}-{done + 1}.png"
             item["image"] = Card(cfg).render(item["card"], DATA / name)
         except Exception as e:  # never lose the day's post because of the image
             print(f"::warning::Card image failed, posting text only. ({e})")
@@ -183,7 +193,7 @@ def main():
             pathlib.Path(item["image"]).rename(done / pathlib.Path(item["image"]).name)
 
     history.append({
-        "date": today, "topic": item["topic"], "pillar": item["pillar"], "format": item["format"],
+        "date": today, "time": now_bd.isoformat(timespec="minutes"), "topic": item["topic"], "pillar": item["pillar"], "format": item["format"],
         "provider": item["provider"], "hook": item["post"][:300], "id": post_id,
         "keyword": item.get("keyword", ""), "image": had_image, "facebook_id": fb_id, "instagram_id": ig_id,
     })
