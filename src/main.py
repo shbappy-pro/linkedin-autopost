@@ -173,7 +173,10 @@ def main():
         return 0
 
     slot_no = done + 1
-    li_slots = (cfg.get("schedule") or {}).get("linkedin_slots") or list(range(1, len(slots) + 1))
+    sch = cfg.get("schedule") or {}
+    li_slots = list(sch.get("linkedin_slots") or range(1, len(slots) + 1))
+    if now_bd.strftime("%a") in (sch.get("linkedin_extra_days") or []) and sch.get("linkedin_extra_slot"):
+        li_slots.append(int(sch["linkedin_extra_slot"]))  # an occasional second LinkedIn post
     post_id, had_image = None, bool(item.get("image"))
     if slot_no in li_slots or os.getenv("FORCE"):
         token = os.environ["LINKEDIN_ACCESS_TOKEN"].strip()

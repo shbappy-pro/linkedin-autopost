@@ -6,7 +6,10 @@
 schedule:
   slots_bd: ["09:20", "14:20", "20:20"]
   # LinkedIn শুধু এই নম্বরের সময়গুলোতে (১ = সকাল, ২ = দুপুর, ৩ = রাত); বাকিগুলোতে শুধু Facebook + Instagram
-  linkedin_slots: [1, 3]
+  linkedin_slots: [1]
+  # মাঝে মাঝে LinkedIn-এ দ্বিতীয় পোস্ট: এই দিনগুলোতে রাতের (৩ নম্বর) পোস্টও LinkedIn-এ যাবে
+  linkedin_extra_slot: 3
+  linkedin_extra_days: ["Tue", "Thu"]
 
 # আপনি কে — AI এই পরিচয় থেকে আপনার গলায় লিখবে
 author:
