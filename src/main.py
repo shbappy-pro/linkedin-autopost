@@ -172,17 +172,24 @@ def main():
               "(download it from this run's 'draft' artifact).")
         return 0
 
-    token = os.environ["LINKEDIN_ACCESS_TOKEN"].strip()
-    try:
-        author = os.getenv("LINKEDIN_PERSON_URN", "").strip() or person_urn(token)
-        post_id, had_image = publish(token, author, item["post"], os.getenv("LINKEDIN_VERSION") or None,
-                                     image_path=item.get("image"), alt_text=item.get("alt_text", ""))
-    except TokenExpired:
-        alert("LinkedIn token expired — posting stopped",
-              "Run `python scripts/get_linkedin_token.py` on your computer to reconnect (1 minute).")
-        return 1
+    slot_no = done + 1
+    li_slots = (cfg.get("schedule") or {}).get("linkedin_slots") or list(range(1, len(slots) + 1))
+    post_id, had_image = None, bool(item.get("image"))
+    if slot_no in li_slots or os.getenv("FORCE"):
+        token = os.environ["LINKEDIN_ACCESS_TOKEN"].strip()
+        try:
+            author = os.getenv("LINKEDIN_PERSON_URN", "").strip() or person_urn(token)
+            post_id, had_image = publish(token, author, item["post"], os.getenv("LINKEDIN_VERSION") or None,
+                                         image_path=item.get("image"), alt_text=item.get("alt_text", ""))
+        except TokenExpired:
+            alert("LinkedIn token expired — posting stopped",
+                  "Run `python scripts/get_linkedin_token.py` on your computer to reconnect (1 minute).")
+            return 1
+    else:
+        print(f"Slot {slot_no}: LinkedIn skipped (LinkedIn only gets slots {li_slots}); Facebook + Instagram only.")
 
-    print(f"Published: {post_id}")
+    if post_id:
+        print(f"Published: {post_id}")
     fb_id = cross_post_facebook(item)
     ig_id = cross_post_instagram(item)
     if "_file" in item:
@@ -194,7 +201,7 @@ def main():
 
     history.append({
         "date": today, "time": now_bd.isoformat(timespec="minutes"), "topic": item["topic"], "pillar": item["pillar"], "format": item["format"],
-        "provider": item["provider"], "hook": item["post"][:300], "id": post_id,
+        "provider": item["provider"], "hook": item["post"][:300], "id": post_id, "slot": slot_no,
         "keyword": item.get("keyword", ""), "image": had_image, "facebook_id": fb_id, "instagram_id": ig_id,
     })
     HISTORY.write_text(json.dumps(history, indent=2, ensure_ascii=False), "utf-8")
