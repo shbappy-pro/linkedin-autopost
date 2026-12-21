@@ -42,5 +42,18 @@
     "id": "urn:li:share:7540353278149230592",
     "keyword": "typography",
     "image": true
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "Subtle drop shadow for carousel product images",
+    "pillar": "Social media creatives that convert for e-commerce brands",
+    "format": "Before / after breakdown of a design decision",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "Why a 2‑pixel drop shadow changed our Instagram carousel performance for e‑commerce design.\n\nWe started with flat product shots on a plain white background. The carousel felt like any other feed post—no visual hierarchy, easy to scroll past.\n\nAfter testing, we added a very light drop shadow (2 px, r",
+    "id": "urn:li:share:7540667618068901888",
+    "keyword": "e-commerce design",
+    "image": true,
+    "facebook_id": "110364247944190_1481542280838191",
+    "instagram_id": "18009507698847359"
   }
 ]
