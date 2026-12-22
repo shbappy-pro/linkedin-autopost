@@ -70,5 +70,20 @@
     "image": true,
     "facebook_id": "110364247944190_1481728854152867",
     "instagram_id": "18124526930072741"
+  },
+  {
+    "date": "2026-12-22",
+    "time": "2026-12-22T16:34+06:00",
+    "topic": "Five questions to ask before sending a freelance design proposal",
+    "pillar": "Freelancing, clients, pricing and working with international clients",
+    "format": "Checklist the reader can save",
+    "provider": "groq/qwen/qwen3.8-27b",
+    "hook": "Most proposals are rejected because they never address the client's biggest fear.\n\nI've been a freelance designer for over seven years. I've learned that sending a polished deck without answering specific concerns is a waste of time.\n\nBefore you hit send, check if your proposal answers these five qu",
+    "id": "urn:li:share:7541088807895617536",
+    "slot": 1,
+    "keyword": "freelance designer",
+    "image": true,
+    "facebook_id": "110364247944190_1482717914053961",
+    "instagram_id": "17894299236689846"
   }
 ]
