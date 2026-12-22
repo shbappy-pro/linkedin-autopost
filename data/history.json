@@ -85,5 +85,20 @@
     "image": true,
     "facebook_id": "110364247944190_1482717914053961",
     "instagram_id": "17894299236689846"
+  },
+  {
+    "date": "2026-12-22",
+    "time": "2026-12-22T22:13+06:00",
+    "topic": "AI‑driven UI asset versioning checklist",
+    "pillar": "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI) — honest takes",
+    "format": "Checklist the reader can save",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "AI design tools can speed up UI asset versioning—if you use them right.\n\nIn the past year I’ve woven Midjourney, Adobe Firefly, and Figma’s AI assistant into the daily grind at Lubdok and The ETC. They’re great for cranking out quick variations, but without a solid process they become a time sink.\n\n",
+    "id": null,
+    "slot": 2,
+    "keyword": "AI design tools",
+    "image": true,
+    "facebook_id": "110364247944190_1483011820691237",
+    "instagram_id": "18001968336053289"
   }
 ]
