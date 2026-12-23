@@ -67,7 +67,8 @@ def _wrap(d, text, font, width):
     return [l for l in lines if l]
 
 
-def pin(img, title, sub, accent, style):
+def pin(img, title, sub, accent, style, size=None):
+    W, H = size or (globals()["W"], globals()["H"])
     accent = hexrgb(accent)
     tint = tuple(int(PAPER[i] * 0.9 + accent[i] * 0.1) for i in range(3))
     c = Image.new("RGB", (W, H), tint)

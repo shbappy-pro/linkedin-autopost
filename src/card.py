@@ -151,7 +151,30 @@ class Card:
         return y
 
     # ------------------------------------------------------------ public
+    def _clean(self, text):
+        """Swap characters the card fonts can't draw (non-breaking hyphens, odd spaces, emoji) so no empty boxes show."""
+        if not isinstance(text, str):
+            return text
+        if not hasattr(self, "_cmap"):
+            from fontTools.ttLib import TTFont
+            self._cmap = set()
+            for f in (self.f_head, self.f_body, self.f_bold):
+                try:
+                    self._cmap |= set(TTFont(f).getBestCmap())
+                except Exception:  # noqa: BLE001
+                    pass
+        swap = {"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2212": "-", "\u00a0": " ", "\u202f": " ",
+                "\u2009": " ", "\u200b": "", "\u2060": "", "\ufe0f": "", "\u200d": ""}
+        out = "".join(swap.get(ch, ch) for ch in text)
+        if self._cmap:
+            out = "".join(ch for ch in out if ch in "\n " or ord(ch) in self._cmap)
+        return out
+
     def render(self, card, out_path):
+        card = {k: (self._clean(v) if isinstance(v, str) else
+                    [self._clean(x) if isinstance(x, str) else
+                     ({kk: self._clean(vv) for kk, vv in x.items()} if isinstance(x, dict) else x) for x in v]
+                    if isinstance(v, list) else v) for k, v in card.items()}
         body = {"list": self.body_list, "myth": self.body_myth, "quote": self.body_quote}[card["layout"]]
         scale = 1.0
         while True:  # shrink everything until the content fits above the footer

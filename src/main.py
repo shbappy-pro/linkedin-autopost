@@ -113,6 +113,27 @@ def from_portfolio(history):
             return item
     except Exception as e:  # noqa: BLE001
         print(f"::warning::Portfolio cover not readable: {e}")
+    try:  # else a showcase card from the project's own Behance images (pinterest/projects.json)
+        import json as _json
+        import io as _io
+        sys.path.insert(0, str(ROOT))
+        from pinterest import make_pins
+        from PIL import Image as _Image
+        projects = _json.loads((ROOT / "pinterest" / "projects.json").read_text("utf-8"))
+        proj = next((p for p in projects if p.get("behance", "").split("?")[0].rstrip("/") ==
+                     it["links"]["behance"].split("?")[0].rstrip("/")), None)
+        if proj and proj.get("images"):
+            spec = proj["pins"][0]
+            raw = requests.get(proj["images"][spec.get("img", 0)], timeout=60, headers={"User-Agent": "Mozilla/5.0"})
+            shot = _Image.open(_io.BytesIO(raw.content)).convert("RGB")
+            card_img = make_pins.pin(shot, spec["title"], spec["sub"], proj["accent"], "top", size=(1080, 1350))
+            path = DATA / "cards" / f"pf-{it['n']:02d}.jpg"
+            path.parent.mkdir(exist_ok=True)
+            card_img.save(path, quality=92)
+            item["image"] = path
+            return item
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Showcase card from project images failed: {e}")
     try:  # else the Behance share image, so the post shows the work
         page = requests.get(it["links"]["behance"], timeout=30, headers={"User-Agent": "Mozilla/5.0 (compatible; BrandHub/1.0)"}).text
         m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page) or re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', page)
