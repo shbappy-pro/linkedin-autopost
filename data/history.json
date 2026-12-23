@@ -115,5 +115,20 @@
     "image": false,
     "facebook_id": "110364247944190_1483875740604845",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-23",
+    "time": "2026-12-23T21:58+06:00",
+    "topic": "Time‑zone pricing myths",
+    "pillar": "Freelancing, clients, pricing and working with international clients",
+    "format": "Myth vs reality",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Think a flat hourly rate works globally? Think again—time zones can eat your profit.\n\nI’ve worked with 100+ international clients and learned that as a freelance designer, a one-size-fits-all hourly rate is a myth. Here’s what I discovered.\n\nMyth: Same rate everywhere.\nReality: Your bill should refl",
+    "id": null,
+    "slot": 2,
+    "keyword": "freelance designer",
+    "image": false,
+    "facebook_id": "110364247944190_1484158043909948",
+    "instagram_id": null
   }
 ]
