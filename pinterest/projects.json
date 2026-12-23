@@ -13,23 +13,45 @@
   "pins": [
    {
     "title": "Pet Store E-commerce Website Design",
-    "sub": "City Dogs · UI/UX Case Study"
+    "sub": "City Dogs · UI/UX Case Study",
+    "img": 0,
+    "board": "E-commerce Website Design"
    },
    {
     "title": "Playful Shopify Store Homepage Design",
-    "sub": "City Dogs · Pet Accessories"
+    "sub": "City Dogs · Pet Accessories",
+    "img": 5,
+    "board": "Shopify Store Design"
    },
    {
     "title": "E-commerce Product Page UI Design",
-    "sub": "Pet Store · Desktop & Mobile"
+    "sub": "Pet Store · Collection & Product Pages",
+    "img": 6,
+    "board": "E-commerce Website Design"
    },
    {
-    "title": "Mobile Shopping UI for Online Stores",
-    "sub": "City Dogs · Mobile Screens"
+    "title": "Mobile Shopping App UI for Online Stores",
+    "sub": "City Dogs · Mobile Screens",
+    "img": 8,
+    "board": "Mobile App UI Design"
    },
    {
-    "title": "Cart & Checkout UI Design Inspiration",
-    "sub": "E-commerce UX · City Dogs"
+    "title": "UI/UX Case Study: Pet Brand Website",
+    "sub": "City Dogs · Research to Screens",
+    "img": 1,
+    "board": "UI/UX Case Study"
+   },
+   {
+    "title": "Cart, Blog & Account Page UI Design",
+    "sub": "E-commerce UX · City Dogs",
+    "img": 7,
+    "board": "E-commerce Website Design"
+   },
+   {
+    "title": "Candy Pink & Lilac Color Palette for Brands",
+    "sub": "Website Color Scheme · City Dogs",
+    "img": 3,
+    "board": "Brand Identity Design"
    }
   ],
   "description": "Pet store e-commerce website design for City Dogs, a Norwegian online shop for dog harnesses, toys and accessories. Playful UI/UX with homepage, collection and product pages, cart drawer, account and blog in 30+ desktop and mobile screens, designed in Figma. Shopify store design and web design inspiration by SH Bappy, UI/UX and brand designer from Bangladesh. Hire: shbappy.pro@gmail.com",

@@ -149,7 +149,7 @@ def main(out):
                       "top" if i == 0 else "section")
             path = os.path.join(pdir, f"{i + 1}.jpg")
             img.save(path, quality=90, optimize=True)
-            board = p["board"] if i % 2 == 0 or not p.get("extra_boards") else p["extra_boards"][(i // 2) % len(p["extra_boards"])]
+            board = spec.get("board") or p["board"]
             manifest.append({
                 "project": p["id"], "file": f"{p['id']}/{i + 1}.jpg", "board": board, "link": p["behance"],
                 "title": f"{spec['title']} | {p['client']}"[:100],
