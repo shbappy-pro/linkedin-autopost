@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
-      - run: python scripts/repost_portfolio.py "${{ github.event.inputs.project }}"
+      - run: if [ "${{ github.event.inputs.project }}" = "fix-firefly" ]; then python scripts/replace_post.py; else python scripts/repost_portfolio.py "${{ github.event.inputs.project }}"; fi
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
