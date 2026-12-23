@@ -66,6 +66,57 @@ def from_queue():
     return item
 
 
+PORTFOLIO_PLAN = os.getenv("PORTFOLIO_PLAN_URL", "").strip() or \
+    f"https://raw.githubusercontent.com/{os.getenv('GITHUB_REPOSITORY_OWNER', 'shbappy-pro')}/brand-hub/main/docs/portfolio/plan.json"
+
+
+def _portfolio_text(it):
+    """The plan's LinkedIn copy, with the Behance link where it said 'in the comments'."""
+    import re
+    text, url = it["copy"]["linkedin"].strip(), it["links"]["behance"]
+    new, n = re.subn(r"[^.!?]*\bin the comments\.", f" Full case study: {url}", text)
+    if not n:
+        new = re.sub(r"(\s#)", f"\n\nFull case study: {url}\\1", text, count=1) if "#" in text else f"{text}\n\nFull case study: {url}"
+    return re.sub(r"  +", " ", new).strip()
+
+
+def from_portfolio(history):
+    """A portfolio project you marked published in Brand Hub goes out before anything else.
+    Reads the public plan.json of the brand-hub app; posts each project once (tracked by topic)."""
+    import re
+    import requests
+    if os.getenv("PORTFOLIO_OFF"):
+        return None
+    try:
+        plan = requests.get(PORTFOLIO_PLAN, timeout=20).json()
+    except Exception as e:  # noqa: BLE001  never block the day's post because of this
+        print(f"::warning::Portfolio plan not readable: {e}")
+        return None
+    done = {h.get("topic", "").split(" ")[0] for h in history if h.get("pillar") == "portfolio"}
+    ready = [it for it in plan.get("items", []) if it.get("status") == "published" and (it.get("links") or {}).get("behance")
+             and (it.get("copy") or {}).get("linkedin") and f"pf-{it['n']:02d}" not in done
+             and (it.get("social") or {}).get("linkedin") not in ("skip", "posted")]
+    if not ready:
+        return None
+    it = sorted(ready, key=lambda x: (x.get("published", ""), x["n"]))[0]
+    title = it["title"]
+    item = {"topic": f"pf-{it['n']:02d} {title}", "post": _portfolio_text(it), "pillar": "portfolio", "format": "case-study",
+            "provider": "brand-hub", "alt_text": title, "keyword": title.split("·")[1].strip() if "·" in title else title}
+    try:  # the Behance cover, so the post shows the work
+        page = requests.get(it["links"]["behance"], timeout=30, headers={"User-Agent": "Mozilla/5.0 (compatible; BrandHub/1.0)"}).text
+        m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page) or re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', page)
+        if m:
+            img = requests.get(m.group(1).replace("&amp;", "&"), timeout=40)
+            if img.ok and img.headers.get("content-type", "").startswith("image/") and len(img.content) > 5000:
+                path = DATA / "cards" / f"pf-{it['n']:02d}.jpg"
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(img.content)
+                item["image"] = path
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Behance cover not downloaded, posting text only: {e}")
+    return item
+
+
 def from_evergreen(history):
     """Backup posts used only if every AI provider is down."""
     if not EVERGREEN.exists():
@@ -112,6 +163,14 @@ def cross_post_instagram(item):
         return None
 
 
+def _li_slots(cfg, slots, now_bd):
+    sch = cfg.get("schedule") or {}
+    li = list(sch.get("linkedin_slots") or range(1, len(slots) + 1))
+    if now_bd.strftime("%a") in (sch.get("linkedin_extra_days") or []) and sch.get("linkedin_extra_slot"):
+        li.append(int(sch["linkedin_extra_slot"]))
+    return li
+
+
 def main():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
     history = load_history()
@@ -134,7 +193,8 @@ def main():
 
     check_token_expiry()
 
-    item = from_queue()
+    item = from_portfolio(history) if (done + 1) in _li_slots(cfg, slots, now_bd) else None
+    item = item or from_queue()
     if not item:
         try:
             item = generate(cfg, history)
