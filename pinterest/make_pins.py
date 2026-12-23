@@ -118,7 +118,7 @@ def main(out):
         if only and p["id"] != only:
             continue
         print("Project:", p["id"])
-        urls = behance_images(p["behance"])
+        urls = p.get("images") or behance_images(p["behance"])
         imgs = []
         for u in urls[:40]:
             try:

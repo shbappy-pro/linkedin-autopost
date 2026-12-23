@@ -1,19 +1,58 @@
 [
- {"id": "city-dogs",
+ {
+  "id": "city-dogs",
   "behance": "https://www.behance.net/gallery/260347315/City-Dogs-E-commerce-Website-UIUX-Case-Study",
   "client": "City Dogs",
   "kind": "E-commerce Website UI/UX",
   "board": "E-commerce Website Design",
-  "extra_boards": ["UI/UX Case Study", "Shopify Store Design"],
+  "extra_boards": [
+   "UI/UX Case Study",
+   "Shopify Store Design"
+  ],
   "accent": "#FF6FA8",
   "pins": [
-   {"title": "Pet Store E-commerce Website Design", "sub": "City Dogs · UI/UX Case Study"},
-   {"title": "Playful Shopify Store Homepage Design", "sub": "City Dogs · Pet Accessories"},
-   {"title": "E-commerce Product Page UI Design", "sub": "Pet Store · Desktop & Mobile"},
-   {"title": "Mobile Shopping UI for Online Stores", "sub": "City Dogs · Mobile Screens"},
-   {"title": "Cart & Checkout UI Design Inspiration", "sub": "E-commerce UX · City Dogs"}
+   {
+    "title": "Pet Store E-commerce Website Design",
+    "sub": "City Dogs · UI/UX Case Study"
+   },
+   {
+    "title": "Playful Shopify Store Homepage Design",
+    "sub": "City Dogs · Pet Accessories"
+   },
+   {
+    "title": "E-commerce Product Page UI Design",
+    "sub": "Pet Store · Desktop & Mobile"
+   },
+   {
+    "title": "Mobile Shopping UI for Online Stores",
+    "sub": "City Dogs · Mobile Screens"
+   },
+   {
+    "title": "Cart & Checkout UI Design Inspiration",
+    "sub": "E-commerce UX · City Dogs"
+   }
   ],
   "description": "Pet store e-commerce website design for City Dogs, a Norwegian online shop for dog harnesses, toys and accessories. Playful UI/UX with homepage, collection and product pages, cart drawer, account and blog in 30+ desktop and mobile screens, designed in Figma. Shopify store design and web design inspiration by SH Bappy, UI/UX and brand designer from Bangladesh. Hire: shbappy.pro@gmail.com",
-  "keywords": ["e-commerce website design", "pet store website", "shopify store design", "ui ux case study", "product page design", "mobile ui design", "web design inspiration"]
+  "keywords": [
+   "e-commerce website design",
+   "pet store website",
+   "shopify store design",
+   "ui ux case study",
+   "product page design",
+   "mobile ui design",
+   "web design inspiration"
+  ],
+  "images": [
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/0bd23c260347315.6b2ae201bfad8.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/2f465b260347315.6b2ae201bf206.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/052908260347315.6b2ae201be8f1.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/a182d3260347315.6b2ae201c0357.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ae34d9260347315.6b2ae201c143f.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/6f979a260347315.6b2ae201c1f14.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b21775260347315.6b2b5e6f16646.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/f6c3e2260347315.6b2b5e6f16b53.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/8d267f260347315.6b2ae201c39dc.jpg",
+   "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/e99ed3260347315.6b2ae201c0bba.jpg"
+  ]
  }
 ]
