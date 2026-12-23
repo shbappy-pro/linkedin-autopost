@@ -77,11 +77,11 @@ def pin(img, title, sub, accent, style):
         tf = F("Poppins-Bold.ttf", tf.size - 6)
         lines = _wrap(d, title, tf, W - 140)
     head_h = 110 + len(lines) * int(tf.size * 1.18) + 70
-    if style == "top":  # tall website screenshot: show the top of the page, like a scroll
-        shot = ImageOps.fit(img, (W - 120, H - head_h - 150), centering=(0.5, 0.0)) if img.height / img.width < 1.2 \
-            else img.resize((W - 120, int(img.height * (W - 120) / img.width))).crop((0, 0, W - 120, H - head_h - 150))
-    else:  # section: centred crop
-        shot = ImageOps.fit(img, (W - 120, H - head_h - 150), centering=(0.5, 0.4))
+    box_w, box_h = W - 120, H - head_h - 150
+    if img.height / img.width >= box_h / box_w:  # tall page: show its top, like a scroll
+        shot = img.resize((box_w, int(img.height * box_w / img.width)), Image.LANCZOS).crop((0, 0, box_w, box_h))
+    else:  # wide slide: show all of it, never cut the design
+        shot = ImageOps.contain(img, (box_w, box_h), Image.LANCZOS)
     # header
     d.rectangle((0, 0, W, head_h), fill=INK)
     d.rounded_rectangle((70, 60, 70 + 16, 60 + len(lines) * int(tf.size * 1.18) - 10), radius=8, fill=accent)
@@ -91,7 +91,7 @@ def pin(img, title, sub, accent, style):
         y += int(tf.size * 1.18)
     d.text((110, y + 14), sub, font=F("Inter-Medium.otf", 30), fill=(200, 200, 205))
     # screenshot card with shadow
-    sx, sy = 60, head_h + 40
+    sx, sy = 60 + (box_w - shot.width) // 2, head_h + 40 + (box_h - shot.height) // 2
     mask = Image.new("L", shot.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, *shot.size), radius=26, fill=255)
     sh = Image.new("RGBA", (shot.width + 80, shot.height + 80), (0, 0, 0, 0))
@@ -133,8 +133,17 @@ def main(out):
         # spread the pins over the case study: first (hero) image, then evenly through the rest
         n = len(p["pins"])
         picks = [0] + [round(i * (len(imgs) - 1) / max(1, n - 1)) for i in range(1, n)]
+        picks = [spec.get("img", k) for spec, k in zip(p["pins"], picks)]
         pdir = os.path.join(out, p["id"])
         os.makedirs(pdir, exist_ok=True)
+        sheet = Image.new("RGB", (5 * 260, ((len(imgs) + 4) // 5) * 300), "white")
+        sd = ImageDraw.Draw(sheet)
+        for k, im in enumerate(imgs):
+            t = ImageOps.contain(im, (250, 260))
+            sheet.paste(t, ((k % 5) * 260 + 5, (k // 5) * 300 + 30))
+            sd.text(((k % 5) * 260 + 8, (k // 5) * 300 + 4), f"#{k}  {im.width}x{im.height}", fill="black",
+                    font=F("Inter-SemiBold.otf", 20))
+        sheet.save(os.path.join(pdir, "_sources.jpg"), quality=80)
         for i, (spec, k) in enumerate(zip(p["pins"], picks)):
             img = pin(imgs[min(k, len(imgs) - 1)], spec["title"], spec["sub"], p["accent"],
                       "top" if i == 0 else "section")
