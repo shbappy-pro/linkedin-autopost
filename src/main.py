@@ -102,7 +102,18 @@ def from_portfolio(history):
     title = it["title"]
     item = {"topic": f"pf-{it['n']:02d} {title}", "post": _portfolio_text(it), "pillar": "portfolio", "format": "case-study",
             "provider": "brand-hub", "alt_text": title, "keyword": title.split("·")[1].strip() if "·" in title else title}
-    try:  # the Behance cover, so the post shows the work
+    cover_url = PORTFOLIO_PLAN.rsplit("/", 1)[0] + f"/covers/{it['n']:02d}.jpg"  # docs/portfolio/covers/NN.jpg in brand-hub
+    try:
+        img = requests.get(cover_url, timeout=40)
+        if img.ok and len(img.content) > 5000:
+            path = DATA / "cards" / f"pf-{it['n']:02d}.jpg"
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(img.content)
+            item["image"] = path
+            return item
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Portfolio cover not readable: {e}")
+    try:  # else the Behance share image, so the post shows the work
         page = requests.get(it["links"]["behance"], timeout=30, headers={"User-Agent": "Mozilla/5.0 (compatible; BrandHub/1.0)"}).text
         m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page) or re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', page)
         if m:
