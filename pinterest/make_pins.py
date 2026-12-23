@@ -69,7 +69,8 @@ def _wrap(d, text, font, width):
 
 def pin(img, title, sub, accent, style):
     accent = hexrgb(accent)
-    c = Image.new("RGB", (W, H), PAPER)
+    tint = tuple(int(PAPER[i] * 0.9 + accent[i] * 0.1) for i in range(3))
+    c = Image.new("RGB", (W, H), tint)
     d = ImageDraw.Draw(c)
     tf = F("Poppins-Bold.ttf", 68)
     lines = _wrap(d, title, tf, W - 140)
