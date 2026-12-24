@@ -145,5 +145,20 @@
     "image": true,
     "facebook_id": "110364247944190_1484905277168558",
     "instagram_id": "18082677875781047"
+  },
+  {
+    "date": "2026-12-24",
+    "time": "2026-12-24T21:47+06:00",
+    "topic": "Shopify product page microanimation",
+    "pillar": "Lessons from real projects (Shopify stores, hospital marketing, agency work)",
+    "format": "Step-by-step mini process",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "In a recent Shopify store design, I added a micro‑animation that nudged users toward checkout.\n\nFirst, I identified the decision point: the Add‑to‑Cart button. A subtle scale‑up on hover signals clickability without being flashy.\n\nNext, I kept the animation under 200 ms. Anything longer feels laggy ",
+    "id": null,
+    "slot": 2,
+    "keyword": "Shopify store design",
+    "image": false,
+    "facebook_id": "110364247944190_1485171483808604",
+    "instagram_id": null
   }
 ]
