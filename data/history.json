@@ -160,5 +160,20 @@
     "image": false,
     "facebook_id": "110364247944190_1485171483808604",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-25",
+    "time": "2026-12-25T17:06+06:00",
+    "topic": "Version control for After Effects projects",
+    "pillar": "Career growth for designers in Bangladesh and South Asia",
+    "format": "Short story from a project, then the lesson",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "I saved hours on a motion project by treating After Effects like code.\n\nWhen a client asked for three rounds of tweaks on a product reel, my usual workflow was to duplicate the composition, rename it, and manually copy layers. By the fourth iteration I was juggling five similar comps, lost track of ",
+    "id": "urn:li:share:7542184002070302720",
+    "slot": 1,
+    "keyword": "After Effects",
+    "image": false,
+    "facebook_id": "110364247944190_1486009333724819",
+    "instagram_id": null
   }
 ]
