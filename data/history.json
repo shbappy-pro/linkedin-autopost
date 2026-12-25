@@ -175,5 +175,20 @@
     "image": false,
     "facebook_id": "110364247944190_1486009333724819",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-25",
+    "time": "2026-12-25T21:53+06:00",
+    "topic": "Signature easing curve for premium brand motion",
+    "pillar": "Motion design principles that make brands look premium",
+    "format": "Short story from a project, then the lesson",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "A single easing curve turned our motion design from ordinary to premium.\n\nWhile revamping Lubdok’s product carousel, I realized every transition used the default After Effects ease. The motion felt generic, and the brand didn’t stand out.\n\nI introduced a custom cubic‑bezier curve (0.42, 0, 0.2, 1) a",
+    "id": null,
+    "slot": 2,
+    "keyword": "motion design",
+    "image": false,
+    "facebook_id": "110364247944190_1486257287033357",
+    "instagram_id": null
   }
 ]
