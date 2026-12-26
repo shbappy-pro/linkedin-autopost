@@ -190,5 +190,20 @@
     "image": false,
     "facebook_id": "110364247944190_1486257287033357",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-26",
+    "time": "2026-12-26T16:35+06:00",
+    "topic": "Strategic inconsistency beats blind consistency",
+    "pillar": "UI/UX fundamentals and common mistakes",
+    "format": "Contrarian opinion with reasoning",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "Consistency is overrated – a little intentional inconsistency can actually improve user flow.\n\nUI/UX designers often treat consistency as a golden rule. It feels safe, it looks clean, and many style guides shout “keep everything the same”. That mindset creates one of the most subtle usability traps.",
+    "id": "urn:li:share:7542538559757467648",
+    "slot": 1,
+    "keyword": "UI/UX design",
+    "image": false,
+    "facebook_id": "110364247944190_1487001870292232",
+    "instagram_id": null
   }
 ]
