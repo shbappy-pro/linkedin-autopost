@@ -205,5 +205,20 @@
     "image": false,
     "facebook_id": "110364247944190_1487001870292232",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-26",
+    "time": "2026-12-26T21:01+06:00",
+    "topic": "Flat‑rate retainers win over per‑project pricing for overseas work",
+    "pillar": "Freelancing, clients, pricing and working with international clients",
+    "format": "Contrarian opinion with reasoning",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "International clients don’t need hourly rates – they crave a flat‑rate retainer.\n\nWhen I first started taking work from Europe and North America, I quoted every task by the hour. I thought it showed transparency and fairness. What I didn’t anticipate was the friction it created: constant back‑and‑fo",
+    "id": null,
+    "slot": 2,
+    "keyword": "freelance designers",
+    "image": false,
+    "facebook_id": "110364247944190_1487225660269853",
+    "instagram_id": null
   }
 ]
