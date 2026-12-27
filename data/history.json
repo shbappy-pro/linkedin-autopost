@@ -220,5 +220,20 @@
     "image": false,
     "facebook_id": "110364247944190_1487225660269853",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-27",
+    "time": "2026-12-27T16:37+06:00",
+    "topic": "Avoid relying on color alone for status cues",
+    "pillar": "UI/UX fundamentals and common mistakes",
+    "format": "Numbered list of 3-5 practical tips",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "When you tell users something with color alone, you’re leaving many in the dark.\n\nIn UI/UX design this shortcut hurts accessibility and clarity.\n\nI’ve seen it countless times – a green check for success, red for error, and no other cue. It looks clean, but it alienates users who can’t perceive those",
+    "id": "urn:li:share:7542901542257905664",
+    "slot": 1,
+    "keyword": "UI/UX design",
+    "image": false,
+    "facebook_id": "110364247944190_1488004400191979",
+    "instagram_id": null
   }
 ]
