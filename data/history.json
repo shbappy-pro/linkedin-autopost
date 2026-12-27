@@ -235,5 +235,20 @@
     "image": false,
     "facebook_id": "110364247944190_1488004400191979",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-27",
+    "time": "2026-12-27T21:27+06:00",
+    "topic": "Typographic contrast for product tier branding",
+    "pillar": "Brand identity and typography decisions",
+    "format": "Numbered list of 3-5 practical tips",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "When you use typography to differentiate product tiers, you turn a simple list into a brand statement.\n\nIn e‑commerce, the visual cue that tells a shopper “this is our premium line” or “this is the value option” can be as subtle as a font choice. I’ve found that a deliberate typographic contrast not",
+    "id": null,
+    "slot": 2,
+    "keyword": "typography",
+    "image": false,
+    "facebook_id": "110364247944190_1488240520168367",
+    "instagram_id": null
   }
 ]
