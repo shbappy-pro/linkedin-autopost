@@ -250,5 +250,20 @@
     "image": false,
     "facebook_id": "110364247944190_1488240520168367",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-28",
+    "time": "2026-12-28T18:00+06:00",
+    "topic": "First frame hook for product reels",
+    "pillar": "Social media creatives that convert for e-commerce brands",
+    "format": "Before / after breakdown of a design decision",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "In e-commerce design, the first 3 seconds of a product reel decide if a scroll stops or passes.\n\nBefore: a static thumbnail, muted colors, text layered over the product, no clear focal point. The eye wanders.\n\nAfter: a dynamic opening frame. High‑contrast background, product placed at a rule‑of‑thir",
+    "id": "urn:li:share:7543284819980398592",
+    "slot": 1,
+    "keyword": "e-commerce design",
+    "image": false,
+    "facebook_id": "110364247944190_1489079323417820",
+    "instagram_id": null
   }
 ]
