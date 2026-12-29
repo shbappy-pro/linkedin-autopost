@@ -280,5 +280,20 @@
     "image": false,
     "facebook_id": "110364247944190_1490114989980920",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-29",
+    "time": "2026-12-29T22:52+06:00",
+    "topic": "Real-Time Stock Indicators in Carousels",
+    "pillar": "Social media creatives that convert for e-commerce brands",
+    "format": "Checklist the reader can save",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Ever wondered why some product carousels feel like a race?\n\nIn e-commerce design, the real-time stock indicator is the secret weapon that turns browsers into buyers.\n\nChecklist: Dynamic Carousel with Live Inventory\n\n1️⃣ Show exact stock count next to each product.\n2️⃣ Fade out or dim items when stoc",
+    "id": null,
+    "slot": 2,
+    "keyword": "e-commerce design",
+    "image": false,
+    "facebook_id": "110364247944190_1490415793284173",
+    "instagram_id": null
   }
 ]
