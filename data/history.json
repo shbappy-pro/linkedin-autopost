@@ -265,5 +265,20 @@
     "image": false,
     "facebook_id": "110364247944190_1489079323417820",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-29",
+    "time": "2026-12-29T17:36+06:00",
+    "topic": "AI storyboard to After Effects motion template workflow",
+    "pillar": "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI) — honest takes",
+    "format": "Checklist the reader can save",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Turn AI storyboards into After Effects templates in 5 simple steps for motion design.\n\nStep 1: Prompt Midjourney or Firefly with a clear visual outline of each scene. Keep prompts short, but specific.\n\nStep 2: Export the AI images as a PNG sequence. Make sure resolution is 1920x1080.\n\nStep 3: In Aft",
+    "id": "urn:li:share:7543641163648524288",
+    "slot": 1,
+    "keyword": "motion design",
+    "image": false,
+    "facebook_id": "110364247944190_1490114989980920",
+    "instagram_id": null
   }
 ]
