@@ -295,5 +295,20 @@
     "image": false,
     "facebook_id": "110364247944190_1490415793284173",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-30",
+    "time": "2026-12-30T17:01+06:00",
+    "topic": "Cheaper AI tools don’t replace designer thinking",
+    "pillar": "Recent AI news and what it means for designers (from today's real headlines)",
+    "format": "Myth vs reality",
+    "provider": "groq/openai/gpt-oss-120b",
+    "hook": "Myth: Cheaper AI design tools mean designers can stop thinking.\n\nAccording to TechCrunch, AI services are expected to become cheaper to use in 2027 while the cost of building custom models will rise. That headline triggers a lot of chatter in our circles.\n\nReality check:\n\n- The price drop applies to",
+    "id": "urn:li:share:7543994839525351424",
+    "slot": 1,
+    "keyword": "AI design tools",
+    "image": false,
+    "facebook_id": "110364247944190_1491164063209346",
+    "instagram_id": null
   }
 ]
