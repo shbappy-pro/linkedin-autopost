@@ -116,7 +116,7 @@ FAKE = re.compile(
     r"\b(I|we) (applied|tested|tried|ran|used|implemented|rolled out|launched|redesigned)\b[^.\n]{0,80}\b(saw|got|led to|resulted|"
     r"increase|increased|lift|boost|doubled|tripled|jump)|\b(saw|noticed|got|achieved) (a|an)? ?(noticeable|significant|huge|big|\d+ ?%)"
     r"[^.\n]{0,30}(lift|increase|boost|jump|growth|improvement)|\bour (ctr|conversion|sales|engagement|roas)\b|"
-    r"\b(a|my|one) client (told|said|asked|came)|\bproving that\b|\b(last|this) (week|month) I\b", re.I)
+    r"\b(a|my|one) client (told|said|asked|came)|\bI(?:'ve| have) (seen|watched|helped) (many |a lot of |several |some )?(teams|clients|brands|agencies|companies)|\bproving that\b|\b(last|this) (week|month) I\b", re.I)
 SLOP = re.compile(r"\b(Before|After):|What changed\?|1\ufe0f?\u20e3|moved the needle|game[- ]changer|here'?s the thing|"
                   r"let that sink in|passive scroll|fast-paced|\bunlock\b|\belevate\b|\bleverage\b|\bdelve\b", re.I)
 TAG = re.compile(r"(?<![\w#])#\w+")
