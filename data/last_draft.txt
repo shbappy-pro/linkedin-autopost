@@ -1,1 +1,23 @@
-How do you make buying a dog harness feel fun? For City Dogs, a Norwegian pet store, I designed a candy-pink storefront with 30+ desktop and mobile screens: collections, product pages, cart, account and blog. Full case study: https://www.behance.net/gallery/260347315/City-Dogs-E-commerce-Website-UIUX-Case-Study #uidesign #ecommercedesign #webdesign
+AI design tools will get cheaper to use, but building your own AI will cost more.
+
+According to TechCrunch, AI will get cheaper to use, and pricier to build, in 2027. The headline is straightforward: consuming AI services drops, while the effort and expense to develop custom models climb.
+
+Myth vs reality:
+
+• Myth: AI becomes free for every designer.
+  Reality: Cloud APIs and plug‑ins get cheaper, but you still pay per token or per use.
+
+• Myth: Building an in‑house model is cheaper.
+  Reality: Training a model requires data, compute hours, and maintenance staff – often higher than a subscription.
+
+What this means for us:
+- Prioritize pre‑built AI design tools for quick iteration.
+- If you need custom logic, budget for data collection, model training, and ongoing ops.
+- Keep an eye on API pricing; plan your budget accordingly.
+- Stay aware of data privacy rules; using customer data in training can be risky.
+
+I’ve seen teams shift from expensive in‑house research to leveraging cloud AI, saving time and cost.
+
+How do you decide when to build vs buy in your design workflow?
+
+#AIDesignTools #DesignInnovation #UIUXDesign #MotionDesign
