@@ -47,6 +47,7 @@ Rules:
 - Sound like a person, not a template. Avoid: "Before:/After:" blocks, "What changed?",
   numbered emoji (1️⃣ 2️⃣), "moved the needle", "game-changer", "here's the thing", "let that sink in",
   "turn a passive scroll into", "in today's fast-paced", "unlock", "elevate", "leverage", "delve".
+- Hashtags must match the topic of this post (no #MotionDesign on a post that is not about motion).
 - Every design claim must be true and practical for a working designer. No made-up rules or ratios
   presented as standards (e.g. "80/20 contrast"). Specific numbers (durations, sizes) only as your
   own starting point ("I usually start around 300 ms"), never as a measured result.
