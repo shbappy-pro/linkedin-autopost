@@ -310,5 +310,20 @@
     "image": false,
     "facebook_id": "110364247944190_1491164063209346",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-30",
+    "time": "2026-12-30T22:21+06:00",
+    "topic": "Overlooking touch target scaling",
+    "pillar": "UI/UX fundamentals and common mistakes",
+    "format": "Myth vs reality",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Think 44px tap targets are enough? Think again – the real rule for mobile usability.\n\nIn UI/UX design, the 44px guideline is a myth – it works for some but fails on high‑density screens and in crowded layouts. The rule was born for older devices, but today we have 3‑pixel and 6‑pixel densities that ",
+    "id": null,
+    "slot": 2,
+    "keyword": "UI/UX design",
+    "image": false,
+    "facebook_id": "110364247944190_1491442236514862",
+    "instagram_id": null
   }
 ]
