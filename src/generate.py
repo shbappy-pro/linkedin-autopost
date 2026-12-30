@@ -39,6 +39,17 @@ Rules:
 - Short lines and short paragraphs. Emojis: at most 2, or none.
 - Give real, usable insight from a working designer. Never invent statistics,
   client names or quotes.
+- HONESTY (most important): never invent the author's experiences, projects or results.
+  No "I applied this to two ad sets and saw a lift", no "our CTR went up", no "a client told me",
+  no "last week I redesigned...". You do not know what the author did. Instead share the idea as a
+  method, an observation or an opinion ("Here is how I approach...", "What I check first...",
+  "A pattern I keep noticing..."). Do not claim anything is "proven".
+- Sound like a person, not a template. Avoid: "Before:/After:" blocks, "What changed?",
+  numbered emoji (1️⃣ 2️⃣), "moved the needle", "game-changer", "here's the thing", "let that sink in",
+  "turn a passive scroll into", "in today's fast-paced", "unlock", "elevate", "leverage", "delve".
+- Every design claim must be true and practical for a working designer. No made-up rules or ratios
+  presented as standards (e.g. "80/20 contrast"). Specific numbers (durations, sizes) only as your
+  own starting point ("I usually start around 300 ms"), never as a measured result.
 - {question_rule}
 - Last line: {min_tags}-{max_tags} hashtags. Mix 1-2 broad ones (e.g. #GraphicDesign)
   with 2-3 specific ones that match the topic. CamelCase, no spaces.
@@ -53,6 +64,7 @@ STEP 3 — Content for a square-ish image card that goes with the post.
   for quote: 1 item {{"title": the statement, max 18 words, "detail": max 8 words}}.
 - "alt_text": one sentence describing the image for screen readers, including the keyword.
 
+{news_block}
 ALREADY POSTED (do not repeat or closely rephrase any of these):
 {history}
 
@@ -99,6 +111,13 @@ def _clean(post):
     return post.strip()
 
 
+FAKE = re.compile(
+    r"\b(I|we) (applied|tested|tried|ran|used|implemented|rolled out|launched|redesigned)\b[^.\n]{0,80}\b(saw|got|led to|resulted|"
+    r"increase|increased|lift|boost|doubled|tripled|jump)|\b(saw|noticed|got|achieved) (a|an)? ?(noticeable|significant|huge|big|\d+ ?%)"
+    r"[^.\n]{0,30}(lift|increase|boost|jump|growth|improvement)|\bour (ctr|conversion|sales|engagement|roas)\b|"
+    r"\b(a|my|one) client (told|said|asked|came)|\bproving that\b|\b(last|this) (week|month) I\b", re.I)
+SLOP = re.compile(r"\b(Before|After):|What changed\?|1\ufe0f?\u20e3|moved the needle|game[- ]changer|here'?s the thing|"
+                  r"let that sink in|passive scroll|fast-paced|\bunlock\b|\belevate\b|\bleverage\b|\bdelve\b", re.I)
 TAG = re.compile(r"(?<![\w#])#\w+")
 TAG_MAP = {
     "motion": ["#MotionDesign", "#AfterEffects"], "brand": ["#Branding", "#BrandIdentity"],
@@ -161,12 +180,40 @@ def build_prompt(cfg, pillar, fmt, history):
         avoid="; ".join(cfg.get("avoid", [])),
         keywords=", ".join(f'"{k}"' for k in cfg.get("seo", {}).get("keywords", [])) or '"(choose a natural search phrase)"',
         history="\n".join(f"- {t}" for t in recent) or "- (nothing yet)",
+        news_block=news_block(pillar),
     )
+
+
+_NEWS = None
+
+
+def news_block(pillar):
+    """For the AI-news pillar: real headlines to build on, with strict rules. Empty for other pillars."""
+    global _NEWS
+    if "AI news" not in pillar:
+        return ""
+    if _NEWS is None:
+        try:
+            from ainews import headlines
+            _NEWS = headlines()
+        except Exception as e:  # noqa: BLE001
+            print("  ai news unavailable:", e)
+            _NEWS = []
+    if not _NEWS:
+        return ""
+    lines = "\n".join(f"- [{n['source']}, {n['when']}] {n['title']} — {n['summary']}" for n in _NEWS)
+    return ("TODAY'S REAL AI NEWS (pick ONE item that matters to designers and build the post on it):\n" + lines +
+            "\nRules for news posts: state only what the headline/summary says, and name the source in the post "
+            "(e.g. \"According to TechCrunch...\"). Do not add numbers, quotes, dates or features that are not in "
+            "the summary. Then give the author's own practical take: what it changes for designers, what to try, "
+            "what to be careful about. If the news is uncertain, say so.\n")
 
 
 def generate(cfg, history, attempts=4):
     """Return dict(topic, post, pillar, format, provider). Raises LLMError if AI is unavailable."""
     pillar, fmt = pick_today(cfg, history)
+    if "AI news" in pillar and not news_block(pillar):  # no headlines today: fall back to the AI-tools pillar
+        pillar = next((p for p in cfg["pillars"] if "AI tools" in p), pillar)
     min_len, max_len = cfg["length_chars"]
     limit = cfg.get("max_similarity", 0.6)
     problems = []
@@ -196,6 +243,18 @@ def generate(cfg, history, attempts=4):
         words = [w[:5] for w in re.findall(r"[a-z0-9/]+", kw) if len(w) > 2]
         if words and not all(w in head for w in words) and i < attempts - 1:
             problems.append(f'the keyword "{kw}" was not in the first 150 characters.')
+            continue
+        fake = FAKE.search(post)
+        if fake and i < attempts - 1:
+            problems.append(f'it invented the author\'s own results or experience ("{fake.group(0)}"). '
+                            "Share the idea as a method or observation, with no claimed results.")
+            continue
+        slop = SLOP.search(post)
+        if slop and i < attempts - 1:
+            problems.append(f'it used a template/AI phrase ("{slop.group(0)}"). Write it like a person.')
+            continue
+        if "after effects" in post.lower() and post.lower().count("after effects") > 1 and i < attempts - 1:
+            problems.append("After Effects was a main topic; mention it at most once, in passing, or not at all.")
             continue
         clash = too_similar(topic, post, history, limit)
         if clash:

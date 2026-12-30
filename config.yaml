@@ -30,22 +30,25 @@ hashtags: [3, 5]             # কয়টা হ্যাশট্যাগ
 end_with_question: true      # শেষে একটা প্রশ্ন দিয়ে কমেন্ট টানবে
 
 # কনটেন্ট পিলার — প্রতিদিন রোটেশনে একটা করে বেছে নেবে, তার ভেতর নতুন আইডিয়া নিজে বানাবে
+# AI বেশি (প্রায় ৪০%), মোশন/After Effects কম। একই পিলার একটার বেশি থাকলে সেটা বেশিবার আসে।
 pillars:
-  - "Motion design principles that make brands look premium"
+  - "Recent AI news and what it means for designers (from today's real headlines)"
   - "UI/UX fundamentals and common mistakes"
+  - "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI, ChatGPT) — honest takes"
   - "Brand identity and typography decisions"
+  - "AI and the future of creative work: skills, jobs, ethics, client expectations"
   - "Social media creatives that convert for e-commerce brands"
-  - "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI) — honest takes"
+  - "Recent AI news and what it means for designers (from today's real headlines)"
   - "Freelancing, clients, pricing and working with international clients"
-  - "Lessons from real projects (Shopify stores, hospital marketing, agency work)"
   - "Career growth for designers in Bangladesh and South Asia"
+  - "Motion design principles that make brands look premium"
 
 # পোস্টের ফরম্যাট — প্রতিদিন আলাদা ফরম্যাট ঘুরিয়ে দেবে যাতে একঘেয়ে না লাগে
 formats:
   - "Numbered list of 3-5 practical tips"
-  - "Short story from a project, then the lesson"
+  - "Opinion on a recent change in the industry, with reasoning"
   - "Myth vs reality"
-  - "Before / after breakdown of a design decision"
+  - "One observation from day-to-day design work, then the lesson"
   - "Contrarian opinion with reasoning"
   - "Step-by-step mini process"
   - "Checklist the reader can save"
@@ -57,12 +60,16 @@ avoid:
   - "Made-up statistics or fake numbers"
   - "Engagement bait like 'Agree?' alone or 'Comment YES'"
   - "Specific numbers or ranges (like 12-16 per month) unless they come from the author's own experience"
+  - "After Effects as the main topic (mention it at most in passing; motion posts should be about principles, not After Effects workflows)"
 
 # ---------------- SEO ক্যাপশন ----------------
 # LinkedIn সার্চ পোস্টের লেখা পড়ে। প্রতিদিন এখান থেকে ১-২টা কি-ওয়ার্ড বেছে নিয়ে
 # হুকের প্রথম ১৫০ ক্যারেক্টারের মধ্যে স্বাভাবিকভাবে বসাবে ("...see more"-এর আগে)।
 seo:
   keywords:
+    - "AI design tools"
+    - "AI for designers"
+    - "generative AI"
     - "motion design"
     - "brand identity"
     - "UI/UX design"
