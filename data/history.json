@@ -340,5 +340,20 @@
     "image": false,
     "facebook_id": "110364247944190_1492243356434750",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-31",
+    "time": "2026-12-31T22:35+06:00",
+    "topic": "Pixels vs. constraints",
+    "pillar": "UI/UX fundamentals and common mistakes",
+    "format": "Step-by-step mini process",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Pixels vs. constraints: why your UI/UX design breaks on every new device\n\nI still see designers hand‑drawing frames with hard‑coded widths. It’s tempting because it looks precise. But the moment the screen size changes, those numbers bite.\n\nStep 1 – Scan. Open your prototype and look for any object ",
+    "id": null,
+    "slot": 2,
+    "keyword": "UI/UX design",
+    "image": false,
+    "facebook_id": "110364247944190_1492535596405526",
+    "instagram_id": null
   }
 ]
