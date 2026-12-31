@@ -325,5 +325,20 @@
     "image": false,
     "facebook_id": "110364247944190_1491442236514862",
     "instagram_id": null
+  },
+  {
+    "date": "2026-12-31",
+    "time": "2026-12-31T17:32+06:00",
+    "topic": "AI-generated accessibility checklists for UI components",
+    "pillar": "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI, ChatGPT) — honest takes",
+    "format": "Step-by-step mini process",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Stop guessing accessibility—let AI design tools give you a checklist before you code.\n\nWhen I build component libraries, the first thing I ask is “What accessibility gaps might a user hit?” I don’t wait for a QA audit. Instead I run a quick ChatGPT prompt: “List WCAG 2.1 AA requirements for a button",
+    "id": "urn:li:share:7544364794963980288",
+    "slot": 1,
+    "keyword": "AI design tools",
+    "image": false,
+    "facebook_id": "110364247944190_1492243356434750",
+    "instagram_id": null
   }
 ]
