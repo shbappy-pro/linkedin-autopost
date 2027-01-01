@@ -370,5 +370,20 @@
     "image": false,
     "facebook_id": "110364247944190_1493475876311498",
     "instagram_id": null
+  },
+  {
+    "date": "2027-01-01",
+    "time": "2027-01-01T23:04+06:00",
+    "topic": "Localizing type for brand expansion",
+    "pillar": "Brand identity and typography decisions",
+    "format": "Opinion on a recent change in the industry, with reasoning",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "When launching a brand abroad, the first thing that can make or break you is not the logo, it's the typography.\n\nEvery time I see a brand copy its global type system to a new market, the result is often generic and flat. I’ve seen logos look great but the copy feels off, readers skim, and conversion",
+    "id": null,
+    "slot": 2,
+    "keyword": "typography",
+    "image": false,
+    "facebook_id": "110364247944190_1493765772949175",
+    "instagram_id": null
   }
 ]
