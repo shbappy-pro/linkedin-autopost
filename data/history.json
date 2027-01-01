@@ -355,5 +355,20 @@
     "image": false,
     "facebook_id": "110364247944190_1492535596405526",
     "instagram_id": null
+  },
+  {
+    "date": "2027-01-01",
+    "time": "2027-01-01T17:29+06:00",
+    "topic": "AI-generated UI mockups ignore safe areas",
+    "pillar": "AI tools in a designer's workflow (Midjourney, Firefly, Figma AI, ChatGPT) — honest takes",
+    "format": "Opinion on a recent change in the industry, with reasoning",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "AI design tools give a quick start, but they often forget your device’s safe area.\n\nI use Midjourney or Firefly to sketch an app screen. The output looks great in the preview pane, but when I drop it into Figma and hit “preview on phone”, the status bar and notch are covering content. The AI doesn’t",
+    "id": "urn:li:share:7544726521198891008",
+    "slot": 1,
+    "keyword": "AI design tools",
+    "image": false,
+    "facebook_id": "110364247944190_1493475876311498",
+    "instagram_id": null
   }
 ]
