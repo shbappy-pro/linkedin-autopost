@@ -400,5 +400,20 @@
     "image": false,
     "facebook_id": "110364247944190_1494454279546991",
     "instagram_id": null
+  },
+  {
+    "date": "2027-01-02",
+    "time": "2027-01-02T21:49+06:00",
+    "topic": "Hierarchy through line‑height and letter‑spacing",
+    "pillar": "Brand identity and typography decisions",
+    "format": "Contrarian opinion with reasoning",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "Hierarchy in typography? Forget size. I build it with line‑height and letter‑spacing instead.\n\nMost brand guidelines scream, \"Use larger font to signal importance.\" It works, but it feels tired. I’ve seen countless logos, app bars, and product sheets where a heavier weight or tighter tracking instan",
+    "id": null,
+    "slot": 2,
+    "keyword": "typography",
+    "image": false,
+    "facebook_id": "110364247944190_1494702116188874",
+    "instagram_id": null
   }
 ]
