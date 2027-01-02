@@ -385,5 +385,20 @@
     "image": false,
     "facebook_id": "110364247944190_1493765772949175",
     "instagram_id": null
+  },
+  {
+    "date": "2027-01-02",
+    "time": "2027-01-02T16:51+06:00",
+    "topic": "AI tools generate, humans decide",
+    "pillar": "AI and the future of creative work: skills, jobs, ethics, client expectations",
+    "format": "Contrarian opinion with reasoning",
+    "provider": "groq/openai/gpt-oss-20b",
+    "hook": "AI design tools can churn out thousands of brand identity options, but choosing the right one is still a human job.\n\nMost studios pitch AI as a replacement for brand designers. That’s a myth. The machine excels at combinatorial exploration, not strategic alignment. When a client asks for a new logo,",
+    "id": "urn:li:share:7545079399583404032",
+    "slot": 1,
+    "keyword": "AI design tools",
+    "image": false,
+    "facebook_id": "110364247944190_1494454279546991",
+    "instagram_id": null
   }
 ]
